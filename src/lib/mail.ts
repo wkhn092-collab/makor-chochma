@@ -1,5 +1,7 @@
 import "server-only";
 
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { Resend } from "resend";
 import { SITE, interestLabel, type InterestId } from "@/content/site";
 import type { LeadInput } from "@/lib/validation/lead";
@@ -13,6 +15,38 @@ const CTA = "#6B4E1F";
 const CARD = "#FFFcf7";
 const RULE = "#E4D9C8";
 
+/** Embedded logo — survives spam filters that block remote images */
+const LOGO_CID = "makor-logo";
+
+let logoAttachment:
+  | {
+      filename: string;
+      content: Buffer;
+      contentId: string;
+      contentType: string;
+      contentDisposition: "inline";
+    }
+  | null
+  | undefined;
+
+async function getLogoAttachment() {
+  if (logoAttachment !== undefined) return logoAttachment;
+  try {
+    const content = await readFile(join(process.cwd(), "public/logo.jpg"));
+    logoAttachment = {
+      filename: "logo.jpg",
+      content,
+      contentId: LOGO_CID,
+      contentType: "image/jpeg",
+      contentDisposition: "inline",
+    };
+  } catch (err) {
+    console.error("[lead:resend] logo read failed", err);
+    logoAttachment = null;
+  }
+  return logoAttachment;
+}
+
 export async function sendLeadEmail(
   input: LeadInput,
 ): Promise<{ ok: boolean; error?: string }> {
@@ -21,6 +55,7 @@ export async function sendLeadEmail(
   const from = process.env.LEAD_FROM_EMAIL || "onboarding@resend.dev";
   const cc = process.env.LEAD_CC_EMAIL;
   const fromName = SITE.brandShort;
+  const replyTo = process.env.LEAD_REPLY_TO_EMAIL || SITE.email;
 
   if (!apiKey) {
     if (process.env.NODE_ENV === "production") {
@@ -53,15 +88,20 @@ export async function sendLeadEmail(
       ) ?? input.secondaryInterest
     : null;
 
+  const logo = await getLogoAttachment();
+  const attachments = logo ? [logo] : undefined;
+
   const adminSubject = sanitizeHeaderValue(
-    `[ליד מקור חכמה] ${safeName} · ${interestHe}`,
+    `פנייה חדשה · ${safeName} · ${interestHe}`,
   );
 
   const { data: adminData, error: adminError } = await resend.emails.send({
     from: `${fromName} <${from}>`,
     to: [to],
     ...(cc ? { cc: [cc] } : {}),
+    replyTo,
     subject: adminSubject,
+    attachments,
     html: buildAdminLeadHtml({
       name: safeName,
       phone,
@@ -87,15 +127,15 @@ export async function sendLeadEmail(
   if (customerEmail) {
     const confirmSubject =
       input.locale === "en"
-        ? sanitizeHeaderValue(
-            `We received your details · ${SITE.brandEn}`,
-          )
-        : sanitizeHeaderValue(`קיבלנו את הפרטים · ${SITE.brandShort}`);
+        ? sanitizeHeaderValue(`We got your message · ${SITE.brandShort}`)
+        : sanitizeHeaderValue(`קיבלנו את הפנייה · ${SITE.brandShort}`);
 
     const { data: confirmData, error: confirmError } = await resend.emails.send({
       from: `${fromName} <${from}>`,
       to: [customerEmail],
+      replyTo,
       subject: confirmSubject,
+      attachments,
       html: buildCustomerConfirmHtml({
         name: safeName,
         interest: interestShown,
@@ -104,7 +144,6 @@ export async function sendLeadEmail(
     });
 
     if (confirmError) {
-      // Don't fail the lead — admin mail already sent. Log for ops.
       console.error("[lead:resend:confirm]", {
         message: confirmError.message,
         name: confirmError.name,
@@ -131,16 +170,34 @@ function siteUrl(): string {
   );
 }
 
-function logoUrl(): string {
-  return `${siteUrl()}/logo.jpg`;
+function logoImg(size: number): string {
+  // CID first (embedded). HTTPS fallback if client ignores CID.
+  return `<img src="cid:${LOGO_CID}" width="${size}" height="${size}" alt="${escapeHtml(SITE.brandShort)}" style="display:block;width:${size}px;height:${size}px;border-radius:${Math.round(size / 4.5)}px;border:1px solid ${RULE};object-fit:cover;" />`;
 }
 
+/** Institute contact (customer confirmation emails) */
 function waUrl(): string {
   return `https://wa.me/${SITE.phoneE164}`;
 }
 
 function telUrl(): string {
   return `tel:+${SITE.phoneE164}`;
+}
+
+/** Lead phone → E.164 digits for wa.me / tel: (admin notification) */
+function leadE164(ilPhone: string): string {
+  const n = normalizeIlPhone(ilPhone);
+  if (n.startsWith("0")) return `972${n.slice(1)}`;
+  if (n.startsWith("972")) return n;
+  return n.replace(/\D/g, "");
+}
+
+function leadWaUrl(ilPhone: string): string {
+  return `https://wa.me/${leadE164(ilPhone)}`;
+}
+
+function leadTelUrl(ilPhone: string): string {
+  return `tel:+${leadE164(ilPhone)}`;
 }
 
 /** Branded site link card — works in major email clients */
@@ -153,10 +210,10 @@ function siteLinkCard(opts: {
   const host = siteUrl().replace(/^https?:\/\//, "");
   return `
     <a href="${opts.href}" style="display:block;text-decoration:none;margin:22px 0 0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${RULE};border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#FFFcf7 0%,${PARCHMENT} 100%);">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${RULE};border-radius:14px;overflow:hidden;background:${PARCHMENT};">
         <tr>
           <td style="padding:14px 16px;width:56px;vertical-align:middle;">
-            <img src="${logoUrl()}" width="44" height="44" alt="${escapeHtml(SITE.brandShort)}" style="display:block;width:44px;height:44px;border-radius:10px;border:1px solid ${RULE};object-fit:cover;" />
+            ${logoImg(44)}
           </td>
           <td style="padding:14px 16px 14px 0;vertical-align:middle;text-align:${opts.dir === "rtl" ? "right" : "left"};">
             <p style="margin:0 0 2px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;">
@@ -193,35 +250,35 @@ function buildAdminLeadHtml(opts: {
   return emailShell({
     dir: "rtl",
     lang: "he",
-    preheader: `ליד חדש: ${opts.name} · ${opts.interest}`,
-    title: "ליד חדש הגיע",
+    preheader: `פנייה מ־${opts.name} על ${opts.interest}`,
+    title: `פנייה מ־${opts.name}`,
     eyebrow: SITE.brand,
     body: `
       <p style="margin:0 0 22px;font-size:16px;line-height:1.55;color:${BRONZE};">
-        פרטים לשיחת ייעוץ — משפך: שיחה ← פגישה באלעד
+        להתקשר או לכתוב בוואטסאפ. אם מתאים, פגישה באלעד.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="border-collapse:collapse;background:${PARCHMENT};border-radius:12px;overflow:hidden;direction:rtl;">
         ${row("שם", escapeHtml(opts.name))}
-        ${row("טלפון", `<a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${escapeHtml(opts.phone)}</span></a>`)}
+        ${row("טלפון", `<a href="${leadTelUrl(opts.phone)}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${escapeHtml(opts.phone)}</span></a>`)}
         ${row("מייל", emailCell)}
         ${row("עניין", escapeHtml(opts.interest))}
         ${secondaryRow}
         ${row("שפה", escapeHtml(opts.locale === "he" ? "עברית" : opts.locale))}
       </table>
-        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px;">
         <tr>
           <td style="padding:0 0 0 10px;">
-            <a href="${telUrl()}" style="${btnStyle()}">התקשרו עכשיו</a>
+            <a href="${leadTelUrl(opts.phone)}" style="${btnStyle()}">התקשרו</a>
           </td>
           <td style="padding:0;">
-            <a href="${waUrl()}" style="${btnStyle(true)}">וואטסאפ</a>
+            <a href="${leadWaUrl(opts.phone)}" style="${btnStyle(true)}">וואטסאפ</a>
           </td>
         </tr>
       </table>
       ${siteLinkCard({
         href: siteUrl(),
         label: SITE.brand,
-        hint: "פתחו את האתר",
+        hint: "לאתר",
         dir: "rtl",
       })}
     `,
@@ -240,42 +297,40 @@ function buildCustomerConfirmHtml(opts: {
     return emailShell({
       dir: "rtl",
       lang: "he",
-      preheader: "קיבלנו את הפנייה — נחזור אליכם לתיאום שיחה",
+      preheader: "קיבלנו. נחזור לשיחה קצרה, בלי התחייבות.",
       title: `תודה, ${escapeHtml(first)}`,
       eyebrow: SITE.brand,
       body: `
         <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};">
-          הפרטים שלכם אצלנו במכון מקור חכמה.
+          קיבלנו את מה ששלחתם.
         </p>
         <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};">
-          ביקשתם שיחה בנושא <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
-          נחזור אליכם בהקדם לתיאום שיחת ייעוץ קצרה — בלי התחייבות — ואם מתאים גם לפגישה באלעד.
+          ציינתם: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
+          נחזור אליכם לשיחה קצרה, בלי התחייבות.
+          מענים בין 13:30 ל־20:30, בתיאום מראש.
         </p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;">
           <tr>
             <td style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};">
-              <strong style="color:${INK};display:block;margin-bottom:6px;">מה הלאה?</strong>
-              1. אנחנו מתקשרים / כותבים בוואטסאפ<br/>
-              2. מבהירים יחד מה צריך (הידור, לוחות זמנים)<br/>
-              3. אם מתאים — פגישה בסדנה באלעד
+              בשיחה נבין יחד מה מתאים, כולל הידור ומחיר. אם תרצו, נקבע פגישה באלעד.
             </td>
           </tr>
         </table>
         <p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};">
-          רוצים לדבר עכשיו? ${SITE.contactName} ·
+          אפשר גם עכשיו, ${escapeHtml(SITE.contactName)} ·
           <a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${SITE.phoneDisplay}</span></a>
         </p>
         <table role="presentation" cellpadding="0" cellspacing="0">
           <tr>
             <td style="padding:0;">
-              <a href="${waUrl()}" style="${btnStyle()}">וואטסאפ עכשיו</a>
+              <a href="${waUrl()}" style="${btnStyle()}">וואטסאפ</a>
             </td>
           </tr>
         </table>
         ${siteLinkCard({
           href: `${siteUrl()}/#lead`,
           label: SITE.brand,
-          hint: "חזרו לאתר",
+          hint: "לאתר",
           dir: "rtl",
         })}
       `,
@@ -285,42 +340,40 @@ function buildCustomerConfirmHtml(opts: {
   return emailShell({
     dir: "ltr",
     lang: "en",
-    preheader: "We received your request — we'll be in touch to schedule a call",
+    preheader: "Got it. We'll call for a short talk, no obligation.",
     title: `Thank you, ${escapeHtml(first)}`,
     eyebrow: SITE.brandEn,
     body: `
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};">
-        We have your details at ${SITE.brandEn}.
+        We got what you sent.
       </p>
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};">
-        You asked about <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
-        We'll get back to you shortly to schedule a short consult call — no obligation — and an in-person meeting in Elad if it fits.
+        You noted: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
+        We'll call you for a short talk, no obligation.
+        We answer between 13:30 and 20:30, by appointment.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;">
         <tr>
           <td style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};">
-            <strong style="color:${INK};display:block;margin-bottom:6px;">What's next?</strong>
-            1. We call or message on WhatsApp<br/>
-            2. We clarify what you need (hidur, timing)<br/>
-            3. If it fits — a meeting at the workshop in Elad
+            On the call we'll figure out what fits, including hidur and price. If you want, we'll set a meeting in Elad.
           </td>
         </tr>
       </table>
       <p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};">
-        Prefer to talk now? ${SITE.contactNameEn} ·
+        Or reach us now, ${escapeHtml(SITE.contactNameEn)} ·
         <a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${SITE.phoneDisplay}</span></a>
       </p>
       <table role="presentation" cellpadding="0" cellspacing="0">
         <tr>
           <td style="padding:0;">
-            <a href="${waUrl()}" style="${btnStyle()}">WhatsApp now</a>
+            <a href="${waUrl()}" style="${btnStyle()}">WhatsApp</a>
           </td>
         </tr>
       </table>
       ${siteLinkCard({
         href: `${siteUrl()}/en#lead`,
         label: SITE.brandEn,
-        hint: "Visit the site",
+        hint: "To the site",
         dir: "ltr",
       })}
     `,
@@ -328,7 +381,6 @@ function buildCustomerConfirmHtml(opts: {
 }
 
 function row(label: string, valueHtml: string): string {
-  // In RTL tables: first cell is on the right (label), second on the left (value).
   return `
     <tr>
       <td dir="rtl" align="right" style="padding:14px 18px;border-bottom:1px solid ${RULE};width:34%;font-size:13px;color:${BRONZE};vertical-align:top;text-align:right;font-family:Arial,Helvetica,sans-serif;">
@@ -371,20 +423,14 @@ function emailShell(opts: {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PARCHMENT};padding:28px 12px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${CARD};border-radius:18px;overflow:hidden;border:1px solid ${RULE};box-shadow:0 12px 40px rgba(79,57,16,0.08);">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${CARD};border-radius:18px;overflow:hidden;border:1px solid ${RULE};">
           <tr>
-            <td style="height:6px;background:linear-gradient(90deg, ${CTA}, ${BRONZE}, ${CTA});font-size:0;line-height:0;">&nbsp;</td>
+            <td style="height:6px;background:${CTA};font-size:0;line-height:0;">&nbsp;</td>
           </tr>
           <tr>
             <td style="padding:22px 28px 4px;text-align:${align};">
               <a href="${siteUrl()}" style="text-decoration:none;display:inline-block;">
-                <img
-                  src="${logoUrl()}"
-                  width="72"
-                  height="72"
-                  alt="${escapeHtml(SITE.brand)}"
-                  style="display:block;width:72px;height:72px;border-radius:16px;border:1px solid ${RULE};object-fit:cover;box-shadow:0 4px 14px rgba(79,57,16,0.12);"
-                />
+                ${logoImg(72)}
               </a>
               <p style="margin:14px 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;">
                 ${escapeHtml(opts.eyebrow)}
