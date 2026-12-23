@@ -208,24 +208,31 @@ function siteLinkCard(opts: {
   dir: "rtl" | "ltr";
 }): string {
   const host = siteUrl().replace(/^https?:\/\//, "");
-  return `
-    <a href="${opts.href}" style="display:block;text-decoration:none;margin:22px 0 0;">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;border:1px solid ${RULE};border-radius:14px;overflow:hidden;background:${PARCHMENT};">
-        <tr>
-          <td style="padding:14px 16px;width:56px;vertical-align:middle;">
-            ${logoImg(44)}
-          </td>
-          <td style="padding:14px 16px 14px 0;vertical-align:middle;text-align:${opts.dir === "rtl" ? "right" : "left"};">
-            <p style="margin:0 0 2px;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;">
+  const rtl = opts.dir === "rtl";
+  const align = rtl ? "right" : "left";
+  const textTd = `
+          <td dir="${opts.dir}" align="${align}" style="padding:14px 16px;vertical-align:middle;text-align:${align};direction:${opts.dir};">
+            <p style="margin:0 0 2px;font-size:11px;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;direction:${opts.dir};text-align:${align};">
               ${escapeHtml(opts.hint)}
             </p>
-            <p style="margin:0 0 2px;font-size:16px;font-weight:700;color:${INK};font-family:Georgia,'Times New Roman',serif;">
+            <p style="margin:0 0 2px;font-size:16px;font-weight:700;color:${INK};font-family:Arial,Helvetica,sans-serif;direction:${opts.dir};text-align:${align};">
               ${escapeHtml(opts.label)}
             </p>
-            <p style="margin:0;font-size:13px;color:${CTA};font-family:Arial,Helvetica,sans-serif;direction:ltr;text-align:${opts.dir === "rtl" ? "right" : "left"};">
-              ${escapeHtml(host)} →
+            <p style="margin:0;font-size:13px;color:${CTA};font-family:Arial,Helvetica,sans-serif;direction:ltr;text-align:${align};unicode-bidi:isolate;">
+              <span dir="ltr">${escapeHtml(host)}</span>
             </p>
-          </td>
+          </td>`;
+  const logoTd = `
+          <td style="padding:14px 16px;width:56px;vertical-align:middle;" width="56">
+            ${logoImg(44)}
+          </td>`;
+  // RTL: text on the right → put text cell first when dir=rtl so Gmail keeps order
+  const cells = rtl ? `${textTd}${logoTd}` : `${logoTd}${textTd}`;
+  return `
+    <a href="${opts.href}" style="display:block;text-decoration:none;margin:22px 0 0;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${opts.dir}" style="border-collapse:collapse;border:1px solid ${RULE};border-radius:14px;overflow:hidden;background:${PARCHMENT};direction:${opts.dir};">
+        <tr>
+          ${cells}
         </tr>
       </table>
     </a>
@@ -241,7 +248,7 @@ function buildAdminLeadHtml(opts: {
   locale: string;
 }): string {
   const emailCell = opts.email
-    ? `<a href="mailto:${escapeHtml(opts.email)}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${escapeHtml(opts.email)}</span></a>`
+    ? `<a href="mailto:${escapeHtml(opts.email)}" style="color:${CTA};text-decoration:none;"><span dir="ltr" style="unicode-bidi:isolate;">${escapeHtml(opts.email)}</span></a>`
     : "—";
   const secondaryRow = opts.secondary
     ? row("עניין משני", escapeHtml(opts.secondary))
@@ -251,26 +258,27 @@ function buildAdminLeadHtml(opts: {
     dir: "rtl",
     lang: "he",
     preheader: `פנייה מ־${opts.name} על ${opts.interest}`,
-    title: `פנייה מ־${opts.name}`,
+    // Two lines: Hebrew + LTR name — avoids Gmail overlapping mixed scripts
+    titleHtml: `פנייה מ־${RLM}<br/><span dir="ltr" style="unicode-bidi:isolate;direction:ltr;display:inline-block;margin-top:4px;">${escapeHtml(opts.name)}</span>`,
     eyebrow: SITE.brand,
     body: `
-      <p style="margin:0 0 22px;font-size:16px;line-height:1.55;color:${BRONZE};">
-        להתקשר או לכתוב בוואטסאפ. אם מתאים, פגישה באלעד.
+      <p dir="rtl" style="margin:0 0 22px;font-size:16px;line-height:1.55;color:${BRONZE};direction:rtl;text-align:right;">
+        להתקשר או לכתוב בוואטסאפ. אם מתאים, פגישה באלעד.${RLM}
       </p>
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="border-collapse:collapse;background:${PARCHMENT};border-radius:12px;overflow:hidden;direction:rtl;">
-        ${row("שם", escapeHtml(opts.name))}
-        ${row("טלפון", `<a href="${leadTelUrl(opts.phone)}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${escapeHtml(opts.phone)}</span></a>`)}
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;background:${PARCHMENT};border-radius:12px;overflow:hidden;">
+        ${row("שם", ltrIsolate(opts.name))}
+        ${row("טלפון", `<a href="${leadTelUrl(opts.phone)}" style="color:${CTA};text-decoration:none;">${ltrIsolate(opts.phone)}</a>`)}
         ${row("מייל", emailCell)}
         ${row("עניין", escapeHtml(opts.interest))}
         ${secondaryRow}
         ${row("שפה", escapeHtml(opts.locale === "he" ? "עברית" : opts.locale))}
       </table>
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px;">
+      <table role="presentation" cellpadding="0" cellspacing="0" dir="rtl" style="margin:28px 0 8px;direction:rtl;">
         <tr>
-          <td style="padding:0 0 0 10px;">
+          <td align="right" style="padding:0 0 0 10px;">
             <a href="${leadTelUrl(opts.phone)}" style="${btnStyle()}">התקשרו</a>
           </td>
-          <td style="padding:0;">
+          <td align="right" style="padding:0;">
             <a href="${leadWaUrl(opts.phone)}" style="${btnStyle(true)}">וואטסאפ</a>
           </td>
         </tr>
@@ -298,31 +306,31 @@ function buildCustomerConfirmHtml(opts: {
       dir: "rtl",
       lang: "he",
       preheader: "קיבלנו. נחזור לשיחה קצרה, בלי התחייבות.",
-      title: `תודה, ${escapeHtml(first)}`,
+      titleHtml: `תודה, ${ltrIsolate(first)}${RLM}`,
       eyebrow: SITE.brand,
       body: `
-        <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};">
-          קיבלנו את מה ששלחתם.
+        <p dir="rtl" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};direction:rtl;text-align:right;">
+          קיבלנו את מה ששלחתם.${RLM}
         </p>
-        <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};">
+        <p dir="rtl" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};direction:rtl;text-align:right;">
           ציינתם: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
           נחזור אליכם לשיחה קצרה, בלי התחייבות.
-          מענים בין 13:30 ל־20:30, בתיאום מראש.
+          מענים בין ${ltrIsolate("13:30")} ל־${ltrIsolate("20:30")}, בתיאום מראש.${RLM}
         </p>
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;direction:rtl;">
           <tr>
-            <td style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};">
-              בשיחה נבין יחד מה מתאים, כולל הידור ומחיר. אם תרצו, נקבע פגישה באלעד.
+            <td dir="rtl" align="right" style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};direction:rtl;text-align:right;">
+              בשיחה נבין יחד מה מתאים, כולל הידור ומחיר. אם תרצו, נקבע פגישה באלעד.${RLM}
             </td>
           </tr>
         </table>
-        <p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};">
+        <p dir="rtl" style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};direction:rtl;text-align:right;">
           אפשר גם עכשיו, ${escapeHtml(SITE.contactName)} ·
-          <a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${SITE.phoneDisplay}</span></a>
+          <a href="${telUrl()}" style="color:${CTA};text-decoration:none;">${ltrIsolate(SITE.phoneDisplay)}</a>${RLM}
         </p>
-        <table role="presentation" cellpadding="0" cellspacing="0">
+        <table role="presentation" cellpadding="0" cellspacing="0" dir="rtl" style="direction:rtl;">
           <tr>
-            <td style="padding:0;">
+            <td align="right" style="padding:0;">
               <a href="${waUrl()}" style="${btnStyle()}">וואטסאפ</a>
             </td>
           </tr>
@@ -341,7 +349,7 @@ function buildCustomerConfirmHtml(opts: {
     dir: "ltr",
     lang: "en",
     preheader: "Got it. We'll call for a short talk, no obligation.",
-    title: `Thank you, ${escapeHtml(first)}`,
+    titleHtml: `Thank you, ${escapeHtml(first)}`,
     eyebrow: SITE.brandEn,
     body: `
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};">
@@ -381,13 +389,14 @@ function buildCustomerConfirmHtml(opts: {
 }
 
 function row(label: string, valueHtml: string): string {
+  // Physical LTR columns + align/dir RTL: value left, label right — stable in Gmail
   return `
     <tr>
-      <td dir="rtl" align="right" style="padding:14px 18px;border-bottom:1px solid ${RULE};width:34%;font-size:13px;color:${BRONZE};vertical-align:top;text-align:right;font-family:Arial,Helvetica,sans-serif;">
-        ${label}
-      </td>
-      <td dir="rtl" align="right" style="padding:14px 18px;border-bottom:1px solid ${RULE};font-size:16px;color:${INK};font-weight:700;vertical-align:top;text-align:right;font-family:Arial,Helvetica,sans-serif;">
+      <td dir="rtl" align="right" style="padding:14px 18px;border-bottom:1px solid ${RULE};font-size:16px;color:${INK};font-weight:700;vertical-align:top;text-align:right;direction:rtl;font-family:Arial,Helvetica,sans-serif;">
         ${valueHtml}
+      </td>
+      <td dir="rtl" align="right" style="padding:14px 18px;border-bottom:1px solid ${RULE};width:34%;font-size:13px;color:${BRONZE};vertical-align:top;text-align:right;direction:rtl;font-family:Arial,Helvetica,sans-serif;" width="34%">
+        ${label}
       </td>
     </tr>
   `;
@@ -404,52 +413,57 @@ function emailShell(opts: {
   dir: "rtl" | "ltr";
   lang: string;
   preheader: string;
-  title: string;
+  /** Already-safe HTML (may include ltrIsolate spans) */
+  titleHtml: string;
   eyebrow: string;
   body: string;
 }): string {
   const align = opts.dir === "rtl" ? "right" : "left";
+  const dirStyle = `direction:${opts.dir};text-align:${align};`;
+  const font = "Arial,Helvetica,sans-serif";
+  const plainTitle = opts.preheader.slice(0, 80);
   return `<!DOCTYPE html>
 <html lang="${opts.lang}" dir="${opts.dir}">
 <head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>${escapeHtml(opts.title)}</title>
+  <title>${escapeHtml(plainTitle)}</title>
 </head>
-<body style="margin:0;padding:0;background:${PARCHMENT};">
-  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;">
+<body dir="${opts.dir}" style="margin:0;padding:0;background:${PARCHMENT};${dirStyle}">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all;" dir="${opts.dir}">
     ${escapeHtml(opts.preheader)}
   </div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PARCHMENT};padding:28px 12px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${opts.dir}" style="background:${PARCHMENT};padding:28px 12px;${dirStyle}">
     <tr>
-      <td align="center">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${CARD};border-radius:18px;overflow:hidden;border:1px solid ${RULE};">
+      <td align="center" dir="${opts.dir}">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="${opts.dir}" style="max-width:560px;background:${CARD};border-radius:18px;overflow:hidden;border:1px solid ${RULE};${dirStyle}">
           <tr>
             <td style="height:6px;background:${CTA};font-size:0;line-height:0;">&nbsp;</td>
           </tr>
           <tr>
-            <td style="padding:22px 28px 4px;text-align:${align};">
+            <td dir="${opts.dir}" align="${align}" style="padding:22px 28px 4px;${dirStyle}">
               <a href="${siteUrl()}" style="text-decoration:none;display:inline-block;">
                 ${logoImg(72)}
               </a>
-              <p style="margin:14px 0 8px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;">
-                ${escapeHtml(opts.eyebrow)}
+              <p dir="${opts.dir}" style="margin:14px 0 8px;font-size:12px;color:${BRONZE};font-family:${font};${dirStyle}">
+                ${escapeHtml(opts.eyebrow)}${opts.dir === "rtl" ? RLM : ""}
               </p>
-              <h1 style="margin:0 0 6px;font-size:26px;line-height:1.25;color:${INK};font-weight:700;font-family:Georgia,'Times New Roman',serif;">
-                ${escapeHtml(opts.title)}
+              <h1 dir="${opts.dir}" style="margin:0 0 6px;font-size:26px;line-height:1.4;color:${INK};font-weight:700;font-family:${font};${dirStyle}">
+                ${opts.titleHtml}
               </h1>
             </td>
           </tr>
           <tr>
-            <td style="padding:8px 28px 28px;text-align:${align};font-family:Georgia,'Times New Roman',serif;">
+            <td dir="${opts.dir}" align="${align}" style="padding:8px 28px 28px;font-family:${font};${dirStyle}">
               ${opts.body}
             </td>
           </tr>
           <tr>
-            <td style="padding:18px 28px 24px;border-top:1px solid ${RULE};text-align:${align};background:#FBF7F0;">
-              <p style="margin:0;font-size:12px;line-height:1.55;color:${BRONZE};font-family:Arial,Helvetica,sans-serif;">
-                ${escapeHtml(SITE.brand)} · ${escapeHtml(SITE.addressHe)}<br/>
-                <a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${SITE.phoneDisplay}</span></a>
+            <td dir="${opts.dir}" align="${align}" style="padding:18px 28px 24px;border-top:1px solid ${RULE};background:#FBF7F0;${dirStyle}">
+              <p dir="${opts.dir}" style="margin:0;font-size:12px;line-height:1.55;color:${BRONZE};font-family:${font};${dirStyle}">
+                ${escapeHtml(SITE.brand)} · ${escapeHtml(SITE.addressHe)}${opts.dir === "rtl" ? RLM : ""}<br/>
+                <a href="${telUrl()}" style="color:${CTA};text-decoration:none;">${ltrIsolate(SITE.phoneDisplay)}</a>
               </p>
             </td>
           </tr>
@@ -468,3 +482,11 @@ function escapeHtml(s: string): string {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 }
+
+/** Keep Latin/numbers from reversing inside Hebrew (Gmail bidi) */
+function ltrIsolate(text: string): string {
+  return `<span dir="ltr" style="unicode-bidi:isolate;direction:ltr;display:inline-block;">${escapeHtml(text)}</span>`;
+}
+
+/** Invisible RLM — keeps Hebrew punctuation on the correct side */
+const RLM = "&#x200F;";

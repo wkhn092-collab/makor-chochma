@@ -81,11 +81,13 @@ export async function submitLead(
       hasToken: Boolean(data.turnstileToken),
       tokenLen: data.turnstileToken?.length ?? 0,
       errors: turnstile.errors,
+      kind: turnstile.kind,
     });
     return {
       ok: false,
       code: "turnstile",
-      detail: turnstile.errors?.join(",") || undefined,
+      // Only expose coarse kind to the client — never raw Cloudflare codes
+      detail: turnstile.kind ?? "unknown",
     };
   }
 

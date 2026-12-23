@@ -110,7 +110,7 @@ export const MORE_TESTIMONIALS: TestimonialVideo[] = [
     quoteHe:
       "קניתי תפילין רש״י ור״ת. שירות יעיל, מהיר וזמינות מדהימה מכל הלב, גם בשעות מאוחרות.",
     quoteEn:
-      "I bought Rashi and Rabbeinu Tam tefillin. Efficient, fast service and heartfelt availability — even late hours.",
+      "I bought Rashi and Rabbeinu Tam tefillin. Efficient, fast service and heartfelt availability, even late hours.",
     topic: "tefillin",
     orientation: "portrait",
   },

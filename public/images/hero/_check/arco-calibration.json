@@ -1,0 +1,20 @@
+{
+  "desktop_1440x900": {
+    "word_size": "12.05cqw",
+    "word_top": "14.23cqw",
+    "fx": "50%",
+    "ink_width_pct_of_stage": 34.1,
+    "baseline_above_horizon_pct": 2.0,
+    "ink_left_right_pct": [33.0, 67.0]
+  },
+  "compact_390x844": {
+    "word_size": "30.42vw",
+    "word_top": "18.03cqw",
+    "fx": "54.0%",
+    "ink_width_vw": 86.1,
+    "baseline_above_horizon_pct": 2.1
+  },
+  "opening_bbox_pct": [30.5, 15.2, 69.3, 78.5],
+  "opening_center_x_pct": 49.9,
+  "note": "Arch opening is ~39% of stage width, so desktop word spans ~34% (inside glass) rather than the aspirational 50%."
+}

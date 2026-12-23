@@ -16,14 +16,14 @@ export function LeadSection({ copy }: Props) {
   const telHref = `tel:+${SITE.phoneE164}`;
   const steps = isHe
     ? [
-        { n: "01", t: "שיחה", d: "מבהירים מה מתאים." },
-        { n: "02", t: "פגישה באלעד", d: "אם זה מתאים, סוגרים פנים אל פנים." },
-        { n: "03", t: "כתיבה וליווי", d: "מההזמנה עד שהסת״ם אצלכם." },
+        { n: "01", t: "שיחת ייעוץ", d: "מבהירים מה נדרש, מי כותב, ומה נבדק." },
+        { n: "02", t: "פגישה בסדנה", d: "אם מתאים, נפגשים באלעד, פנים אל פנים." },
+        { n: "03", t: "כתיבה והגהה", d: "כתיבה על הקלף והגהה, עד שהס״ת אצלכם, בזמן שנקבע." },
       ]
     : [
-        { n: "01", t: "A call", d: "We clarify what fits." },
-        { n: "02", t: "Meeting in Elad", d: "If it’s a fit, we close face to face." },
-        { n: "03", t: "Writing & guidance", d: "From order until the Stam is with you." },
+        { n: "01", t: "Consult call", d: "We clarify what is needed, who writes, and what is checked." },
+        { n: "02", t: "Atelier meeting", d: "If it fits, we meet in Elad, face to face." },
+        { n: "03", t: "Writing & proofing", d: "Writing on the klaf and proofing, until it is with you, on the agreed date." },
       ];
 
   return (

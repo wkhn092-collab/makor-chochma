@@ -33,7 +33,7 @@ export default function GlobalError({ error, reset }: Props) {
         >
           <h1 style={{ fontSize: "1.5rem", fontWeight: 700 }}>משהו השתבש</h1>
           <p style={{ marginTop: "0.75rem", fontSize: "0.875rem", opacity: 0.75 }}>
-            נסו לרענן את העמוד. אם הבעיה נמשכת — פנו אלינו בטלפון או בוואטסאפ.
+            נסו לרענן את העמוד. אם הבעיה נמשכת, פנו אלינו בטלפון או בוואטסאפ.
           </p>
           <button
             type="button"

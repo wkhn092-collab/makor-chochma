@@ -24,16 +24,18 @@ const frank = Frank_Ruhl_Libre({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: {
-    default: "מכון מקור חכמה · אלעד",
+    default: "מכון מקור חכמה · ספרי תורה מהודרים · הרב יגאל עמרני",
     template: "%s | מכון מקור חכמה",
   },
-  description: "סת״ם אצל הסופר · שיחת ייעוץ ופגישה באלעד",
+  description:
+    "מכון מקור חכמה בראשות סופר הסת״ם המומחה הרב יגאל עמרני. ספרי תורה ספרדים ותימנים, כשרים ומהודרים · 32 שנות ניסיון · אלעד",
   openGraph: {
     type: "website",
     locale: "he_IL",
     siteName: "מכון מקור חכמה",
-    title: "מכון מקור חכמה · אלעד",
-    description: "סת״ם אצל הסופר · שיחת ייעוץ ופגישה באלעד",
+    title: "מכון מקור חכמה · ספרי תורה מהודרים · הרב יגאל עמרני",
+    description:
+      "חוששים לקנות ספר תורה פסול? ספר תורה מהודר ברמה הגבוהה ביותר, שנכתב בידי סופר ירא שמיים, מקלף ועד דיו עם תעודת כשרות.",
     // Static path + version query — busts WhatsApp/iMessage caches
     images: [
       {
@@ -47,8 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "מכון מקור חכמה · אלעד",
-    description: "סת״ם אצל הסופר · שיחת ייעוץ ופגישה באלעד",
+    title: "מכון מקור חכמה · ספרי תורה מהודרים · הרב יגאל עמרני",
+    description:
+      "ספרי תורה ספרדים ותימנים, כשרים ומהודרים, בכתיבת הרב יגאל עמרני · 32 שנות ניסיון",
     images: ["/og-wa-v6.jpg"],
   },
   icons: {

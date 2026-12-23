@@ -1,0 +1,731 @@
+/* Solis layered hero — tokens, layers, motion. Scoped under .solis-hero */
+
+@property --lights {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --hover {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.solis-hero {
+  --night: #070d14;
+  --dusk: #16293a;
+  --cream: #f0e6d3;
+  --amber: #f2a65a;
+  --ink: #0b1620;
+  --muted: rgba(240, 230, 211, 0.68);
+  --fx: 50%;
+  /* Calibrated from roof_y_pct 49.1; JS refine on resize */
+  --word-size: 30.93cqw;
+  --word-top: 17.5%;
+  --wx: 0px;
+  --wy: 0px;
+  --lights: 0;
+  --hover: 0;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: var(--font-solis-display), var(--font-solis-hebrew),
+    "Frank Ruhl Libre", serif;
+  --font-ui: var(--font-solis-ui), system-ui, sans-serif;
+
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--cream);
+  isolation: isolate;
+  transition: --hover 0.6s var(--ease);
+}
+
+/* Demo page: no white top strip */
+html:has(.solis-hero),
+body:has(.solis-hero) {
+  margin: 0;
+  background: var(--night, #070d14);
+}
+
+.solis-hero.is-warm {
+  --hover: 1;
+}
+
+.solis-hero.is-lit:not(.is-reduced) {
+  animation: solis-lights-breathe 7s ease-in-out infinite;
+}
+
+.solis-hero:not(.is-lit):not(.is-reduced) {
+  animation: solis-lights-rise 2s cubic-bezier(0.4, 0, 0.2, 1) 0.8s forwards;
+}
+
+@keyframes solis-lights-rise {
+  from {
+    --lights: 0;
+  }
+  to {
+    --lights: 1;
+  }
+}
+
+@keyframes solis-lights-breathe {
+  0%,
+  100% {
+    --lights: 1;
+  }
+  50% {
+    --lights: 0.92;
+  }
+}
+
+/* ——— STAGE (16:9 cover) ——— */
+.solis-stage {
+  --fx: inherit;
+  width: max(100vw, calc(100svh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(var(--fx) * -1), -50%);
+  z-index: 1;
+  isolation: isolate; /* keep word (z2) behind villa (z4) */
+  animation: solis-stage-in 2.4s var(--ease) forwards;
+}
+
+@keyframes solis-stage-in {
+  from {
+    transform: translate(calc(var(--fx) * -1), -50%) scale(1.06);
+  }
+  to {
+    transform: translate(calc(var(--fx) * -1), -50%) scale(1);
+  }
+}
+
+.solis-stage > .solis-layer,
+.solis-stage > .solis-night {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* z1 plate */
+.solis-plate {
+  z-index: 1;
+  object-fit: cover;
+  transform: scale(1.04);
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* z2 giant word — avoid `inset` (Lightning CSS collapses left/top away) */
+.solis-stage > .solis-word {
+  position: absolute;
+  z-index: 2;
+  left: var(--fx);
+  top: var(--word-top);
+  right: auto;
+  bottom: auto;
+  width: max-content;
+  height: auto;
+  transform: translateX(-50%) translate3d(var(--wx, 0px), var(--wy, 0px), 0);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--word-size, 31cqw);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: var(--cream);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.solis-word span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translateY(4%);
+  animation: solis-letter-in 1.1s var(--ease) forwards;
+  animation-delay: calc(0.5s + var(--i, 0) * 110ms);
+}
+
+@keyframes solis-letter-in {
+  to {
+    opacity: 1;
+    filter: none;
+    transform: translateY(0);
+  }
+}
+
+/* z3 spill */
+.solis-stage > .solis-spill {
+  position: absolute;
+  z-index: 3;
+  left: 36%;
+  top: 20%;
+  width: 58%;
+  height: 30%;
+  background: radial-gradient(
+    ellipse 60% 75% at 50% 100%,
+    rgba(242, 166, 90, 0.6) 0%,
+    rgba(242, 166, 90, 0.2) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  opacity: calc((var(--lights) + var(--hover) * 0.2) * 0.75);
+  pointer-events: none;
+}
+
+/* z4 villa — DIRECT child of stage */
+.solis-villa {
+  z-index: 4;
+  object-fit: cover;
+  transform: scale(1.02);
+  transform-origin: 50% 100%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* z5 night veil (below windows) */
+.solis-night {
+  z-index: 5;
+  background: var(--night);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: solis-night-out 2.6s var(--ease) 0.2s forwards;
+}
+
+@keyframes solis-night-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* z6 windows — DIRECT child; screen blend */
+.solis-windows {
+  z-index: 6;
+  object-fit: cover;
+  transform: scale(1.02);
+  transform-origin: 50% 100%;
+  mix-blend-mode: screen;
+  opacity: calc((var(--lights) + var(--hover) * 0.2) * 0.8);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* ——— Outside stage ——— */
+
+/* z7 branch — wrap = JS parallax; img = CSS sway */
+.solis-branch-wrap {
+  position: absolute;
+  top: -3%;
+  right: -4%;
+  z-index: 7;
+  width: clamp(240px, 24vw, 460px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.solis-branch {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform-origin: 100% 0;
+  user-select: none;
+  animation: solis-branch-sway 9s ease-in-out infinite;
+}
+
+@keyframes solis-branch-sway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* z8 thread + key — outer .depth = JS, inner = CSS */
+.solis-depth {
+  position: absolute;
+  left: 21vw;
+  top: 0;
+  z-index: 8;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.solis-pendulum {
+  transform-origin: 50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  animation: solis-key-drop 2.4s var(--ease) 1.9s both;
+}
+
+.solis-pendulum.is-swaying {
+  animation: solis-key-sway 8s ease-in-out infinite;
+}
+
+@keyframes solis-key-drop {
+  0% {
+    transform: translateY(-120%) rotate(7deg);
+  }
+  45% {
+    transform: translateY(0) rotate(-4deg);
+  }
+  72% {
+    transform: translateY(0) rotate(2deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes solis-key-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.solis-thread {
+  width: 1px;
+  height: 46svh;
+  flex: none;
+  background: rgba(240, 230, 211, 0.5);
+}
+
+.solis-key {
+  width: clamp(34px, 3.2vw, 64px);
+  height: auto;
+  object-fit: contain;
+  object-position: top center;
+  display: block;
+  margin-top: -2px;
+}
+
+/* z9 bottom scrim */
+.solis-scrim {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 46%;
+  z-index: 9;
+  background: linear-gradient(
+    to top,
+    rgba(7, 13, 20, 0.82),
+    rgba(7, 13, 20, 0)
+  );
+  pointer-events: none;
+}
+
+/* z10 UI */
+.solis-nav {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 48px;
+  opacity: 0;
+  animation: solis-fade-in 0.8s var(--ease) 1.1s forwards;
+}
+
+.solis-logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: 0.28em;
+  color: var(--cream);
+  text-decoration: none;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.solis-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.solis-links a {
+  position: relative;
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  color: rgba(240, 230, 211, 0.88);
+  text-decoration: none;
+  padding-block: 4px;
+}
+
+.solis-links a::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--cream);
+  transform: scaleX(0);
+  transform-origin: inline-start;
+  transition: transform 0.3s var(--ease);
+}
+
+.solis-links a:hover {
+  color: var(--cream);
+}
+
+.solis-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.solis-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.solis-burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--cream);
+  margin-inline-start: auto;
+}
+
+.solis-copy {
+  position: absolute;
+  left: 48px;
+  bottom: 13svh;
+  width: min(360px, 26vw);
+  z-index: 11;
+}
+
+.solis-copy h1 {
+  margin: 0;
+  font-family: var(--font-solis-display), "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-style: italic;
+  font-synthesis: none;
+  font-size: clamp(36px, 3.3vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  color: var(--cream);
+  text-shadow: 0 1px 24px rgba(7, 13, 20, 0.55);
+}
+
+.solis-copy h1 .solis-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: solis-rise 0.9s var(--ease) forwards;
+  animation-delay: calc(1.1s + var(--i, 0) * 90ms);
+}
+
+/* Only when the hero itself is Hebrew — not html[lang=he] on the host site */
+.solis-hero[lang="he"] .solis-copy h1 {
+  font-family: var(--font-solis-hebrew), "Frank Ruhl Libre", serif;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.solis-sub {
+  margin: 18px 0 0;
+  max-width: 30ch;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: solis-rise 0.9s var(--ease) 1.4s forwards;
+}
+
+.solis-cta-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 26px;
+  margin-top: 30px;
+  width: max-content;
+  max-width: none;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: solis-rise 0.9s var(--ease) 1.6s forwards;
+}
+
+.solis-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 58px;
+  padding-inline: 32px;
+  border-radius: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.solis-cta-primary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.solis-cta-primary:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+.solis-cta-link {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+  text-underline-offset: 6px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--cream);
+  transition: text-decoration-color 0.3s var(--ease);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.solis-cta-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--cream);
+  transform: scaleX(1);
+  transform-origin: right center;
+  transition: transform 0.3s var(--ease);
+}
+
+.solis-cta-link {
+  text-decoration: none;
+}
+
+.solis-cta-link:hover::after {
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+
+.solis-specs {
+  position: absolute;
+  right: 48px;
+  bottom: 7svh;
+  z-index: 10;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.solis-spec {
+  padding-inline: 28px;
+  border-left: 1px solid rgba(240, 230, 211, 0.22);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: solis-rise 0.85s var(--ease) forwards;
+  animation-delay: calc(1.7s + var(--i, 0) * 80ms);
+}
+
+.solis-spec:first-child {
+  border-left: none;
+  padding-inline-start: 0;
+}
+
+.solis-spec-v {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+  color: var(--cream);
+}
+
+.solis-spec-l {
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-transform: none;
+}
+
+@keyframes solis-fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes solis-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ——— Mobile ——— */
+@media (max-width: 767px) {
+  .solis-hero {
+    /* roof_x_pct 72.9 from report.json, clamped 15–85 */
+    --fx: 72.9%;
+    --word-size: 34vw;
+    --word-top: 39.44%;
+  }
+
+  .solis-links {
+    display: none;
+  }
+
+  .solis-hero.is-nav-open .solis-links {
+    display: flex;
+    position: absolute;
+    inset-inline: 20px;
+    top: 72px;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    background: rgba(7, 13, 20, 0.92);
+  }
+
+  .solis-burger {
+    display: flex;
+  }
+
+  .solis-nav {
+    padding: 20px;
+  }
+
+  .solis-copy {
+    left: 20px;
+    right: 20px;
+    bottom: 5svh;
+    width: auto;
+  }
+
+  .solis-copy h1 {
+    font-size: clamp(30px, 8.4vw, 38px);
+  }
+
+  .solis-sub,
+  .solis-cta-link,
+  .solis-specs {
+    display: none;
+  }
+
+  .solis-cta-row {
+    margin-top: 22px;
+    width: 100%;
+  }
+
+  .solis-cta-primary {
+    width: 100%;
+    height: 56px;
+  }
+
+  .solis-scrim {
+    height: 58%;
+  }
+
+  .solis-branch-wrap {
+    width: 52vw;
+    top: -2%;
+    right: -8%;
+  }
+
+  .solis-depth {
+    left: 12vw;
+  }
+
+  .solis-thread {
+    height: 38svh;
+  }
+
+  .solis-key {
+    width: 38px;
+  }
+}
+
+/* ——— Reduced motion ——— */
+@media (prefers-reduced-motion: reduce) {
+  .solis-hero,
+  .solis-hero.is-lit,
+  .solis-stage,
+  .solis-word span,
+  .solis-night,
+  .solis-nav,
+  .solis-copy h1 .solis-line,
+  .solis-sub,
+  .solis-cta-row,
+  .solis-spec,
+  .solis-branch,
+  .solis-branch-wrap,
+  .solis-pendulum,
+  .solis-pendulum.is-swaying {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .solis-hero {
+    --lights: 1;
+  }
+
+  .solis-word span,
+  .solis-nav,
+  .solis-copy h1 .solis-line,
+  .solis-sub,
+  .solis-cta-row,
+  .solis-spec {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .solis-night {
+    opacity: 0;
+  }
+
+  .solis-stage {
+    transform: translate(calc(var(--fx) * -1), -50%);
+  }
+}

@@ -32,24 +32,7 @@ export function SiteFooter({ copy }: Props) {
       {/* Closing band — desktop only (mobile already has sticky call/WA) */}
       {/* No Reveal here: GSAP/ScrollTrigger was leaving the band at opacity 0 */}
       <div className="hidden md:block">
-        <div className="relative isolate overflow-hidden border-b border-stone/50">
-          <Image
-            src={SITE_IMAGES.footerCta.src}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-[45%_35%] [filter:brightness(0.9)_saturate(0.88)_sepia(0.16)_hue-rotate(-6deg)]"
-            aria-hidden
-          />
-          {/* Warm parchment/gold wash — matches site, less chalky white */}
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-parchment/55"
-          />
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-b from-parchment/25 via-transparent to-parchment-deep/60"
-          />
+        <div className="relative isolate overflow-hidden border-b border-stone/50 bg-parchment">
           <div
             aria-hidden
             className="absolute inset-0"
@@ -59,7 +42,8 @@ export function SiteFooter({ copy }: Props) {
             }}
           />
 
-          <div className="relative mx-auto flex min-h-[16rem] max-w-6xl flex-col justify-end px-4 py-12 text-start md:min-h-[18rem] md:px-6 md:py-14">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:px-6 md:py-16 lg:grid-cols-[minmax(0,1fr)_15rem_minmax(0,26rem)]">
+            <div className="text-start">
             <p className="text-caption font-semibold tracking-eyebrow text-bronze uppercase">
               {copy.locale === "he" ? "הצעד הבא" : "Next step"}
             </p>
@@ -83,6 +67,28 @@ export function SiteFooter({ copy }: Props) {
               <Link href={consultHref} className="btn-secondary w-full sm:w-auto">
                 {copy.footer.miniCtaConsult}
               </Link>
+            </div>
+            </div>
+
+            <div className="relative hidden h-[20rem] overflow-hidden rounded-2xl border border-gold/30 shadow-[0_18px_40px_-18px_rgb(26_24_22/0.45)] lg:block">
+              <Image
+                src={SITE_IMAGES.footerCta.src}
+                alt={copy.locale === "he" ? SITE_IMAGES.footerCta.altHe : SITE_IMAGES.footerCta.altEn}
+                fill
+                sizes="240px"
+                className="object-cover object-[50%_35%]"
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-2xl border border-gold/30 bg-parchment shadow-[0_18px_40px_-18px_rgb(26_24_22/0.45)]">
+              <iframe
+                title={copy.footer.maps}
+                src={`https://maps.google.com/maps?q=${encodeURIComponent("רבי יוסי בן קיסמא 43 אלעד")}&hl=${copy.locale}&z=16&output=embed`}
+                className="block h-[20rem] w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

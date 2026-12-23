@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { Copy } from "@/content/copy";
 import { WordInkFill } from "@/components/motion/WordInkFill";
+import { SITE } from "@/content/site";
 
 type Props = { copy: Copy };
 
@@ -57,7 +58,9 @@ export function QuoteBand({ copy }: Props) {
           </WordInkFill>
 
           <footer className="mt-10 border-t border-white/15 pt-5">
-            <p className="text-sm font-medium tracking-wide text-white/90">{copy.about.h2}</p>
+            <p className="text-sm font-medium tracking-wide text-white/90">
+              {copy.locale === "he" ? SITE.contactName : SITE.contactNameEn}
+            </p>
             <p className="mt-1 text-xs tracking-wide text-white/50">
               {isHe ? "סופר סת״ם · אלעד" : "Sofer Stam · Elad"}
             </p>

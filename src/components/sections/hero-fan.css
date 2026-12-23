@@ -119,6 +119,11 @@
     );
   }
 }
+@media (min-width: 768px) {
+  .mc-hero-fan-viewport {
+    transform: translateY(34%);
+  }
+}
 
 /* Left drift — same seamless -50% loop on mobile + desktop */
 @media (prefers-reduced-motion: no-preference) {

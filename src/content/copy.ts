@@ -9,11 +9,11 @@ export function getCopy(locale: Locale) {
     dir: isHe ? ("rtl" as const) : ("ltr" as const),
     meta: {
       title: isHe
-        ? `${SITE.brand} · אלעד`
-        : `${SITE.brandEn} · Elad`,
+        ? `${SITE.brand} · ספרי תורה מהודרים · ${SITE.contactName}`
+        : `${SITE.brandEn} · Mehudar Sifrei Torah · ${SITE.contactNameEn}`,
       description: isHe
-        ? "סת״ם אצל הסופר · שיחת ייעוץ ופגישה באלעד"
-        : "Stam by the sofer · Consult call, then meet in Elad",
+        ? `${SITE.brand} בראשות סופר הסת״ם המומחה ${SITE.contactName}. ספרי תורה ספרדים ותימנים, כשרים ומהודרים · ${SITE.yearsExperience} שנות ניסיון · אלעד`
+        : `${SITE.brandEn}, led by expert sofer stam ${SITE.contactNameEn}. Sephardic and Yemenite Sifrei Torah, kosher and mehudar · ${SITE.yearsExperience} years of experience · Elad`,
     },
     nav: {
       about: isHe ? "אודות" : "About",
@@ -29,134 +29,134 @@ export function getCopy(locale: Locale) {
     },
     hero: {
       eyebrow: isHe ? `${SITE.brand} · אלעד` : `${SITE.brandEn} · Elad`,
-      // Recommended CRO hook — years only in h2 (no duplicate)
-      h1: isHe ? "לא קונים סת״ם בלחיצה" : "Don’t buy stam with a click",
+      verse: isHe ? "וְעַתָּה כִּתְבוּ לָכֶם אֶת הַשִּׁירָה הַזֹּאת" : "“Now therefore write this song for you”",
+      verseSource: isHe ? "דברים ל״א, י״ט" : "Deuteronomy 31:19",
+      h1: isHe ? "כתיבת ספרי תורה מהודרים" : "Writing mehudar Sifrei Torah",
+      h1Line2: isHe ? "ע״י סופר ירא שמיים" : "by a G-d-fearing sofer",
       h1YearsSuffix: isHe ? "" : "",
       h2: isHe
-        ? `${SITE.yearsExperience} שנה על הקלף, משמרת סת״ם ויד רפאל. שיחה עם הסופר, ואז פגישה באלעד.`
-        : `${SITE.yearsExperience} years on the parchment, Mishmeret Stam & Yad Rafael. Talk to the sofer, then meet in Elad.`,
-      ctaPrimary: isHe ? "לתיאום שיחה" : "Book a call",
+        ? `ס״ת ספרדים & תימנים · ${SITE.yearsExperience} שנות ניסיון ועשייה מבורכת`
+        : `Sephardic & Yemenite Sifrei Torah · ${SITE.yearsExperience} years of blessed work`,
+      ctaPrimary: isHe ? "לתיאום שיחה" : "Schedule a call",
       ctaCall: isHe ? "התקשרו עכשיו" : "Call now",
       ctaSecondary: isHe
         ? "וואטסאפ להרב יגאל"
         : "WhatsApp Rabbi Yigal",
       micro: isHe
-        ? "שיחה בלי התחייבות · אלעד"
-        : "No-obligation call · Elad",
-      /** Concrete value under CTA — what the call delivers */
+        ? "שיחה · ואז פגישה באלעד אם מתאים"
+        : "A call · then a meeting in Elad if it fits",
       valueLine: isHe
-        ? "בשיחה מבהירים הידור ומחיר — בלי עגלה ובלי לחץ לסגור"
-        : "On the call we clarify hidur and price — no cart, no pressure to close",
-      simulation: isHe ? "צילום להמחשה" : "Stock photo",
+        ? "קלף ודיו מהסוג המהודר ביותר, עם תעודת כשרות"
+        : "Klaf and ink of the most mehudar kind, with a kashrut certificate",
+      simulation: isHe ? "צילום להמחשה" : "Illustrative photo",
     },
     trust: isHe
-      ? `תפילין · מזוזות · מגילות · ספרי תורה · פיטום · משמרת סת״ם · יד רפאל · ${SITE.yearsExperience} שנה`
-      : `Tefillin · mezuzot · megillot · Sifrei Torah · Pitum · Mishmeret Stam · Yad Rafael · ${SITE.yearsExperience} years`,
+      ? `תפילין · מזוזות · מגילות · ספרי תורה · פיטום הקטורת · משמרת סת״ם · יד רפאל · ${SITE.yearsExperience} שנה`
+      : `Tefillin · mezuzot · megillot · Sifrei Torah · Pitum HaKetoret · Mishmeret Stam · Yad Rafael · ${SITE.yearsExperience} years`,
     about: {
-      h2: isHe ? SITE.contactName : SITE.contactNameEn,
+      h2: isHe ? "שמי יגאל עמרני" : "My name is Yigal Amarani",
       body: isHe
-        ? `סופר סת״ם שכותב תפילין, מזוזות, מגילות וספרי תורה כבר ${SITE.yearsExperience} שנה, וגם פיטום הקטורת בתיאום. מוסמך משמרת סת״ם ומכון יד רפאל של הרב מועלם. גם מכשיר סופרים: מי שמלמד, חייב לדעת לכתוב.`
-        : `A sofer who has written tefillin, mezuzot, megillot and Sifrei Torah for ${SITE.yearsExperience} years, and Pitum HaKetoret by arrangement. Certified by Mishmeret Stam and Yad Rafael (Rabbi Moalem). He also trains sofrim: if you teach, you must know how to write.`,
+        ? `בעלים של מכון הסת״ם מקור חכמה, אברך כולל בשעות הלילה ועוסק בתחום הסת״ם במשך היום. ב״ה כבר ${SITE.yearsExperience} שנים של עשייה מבורכת. בנוסף, הריני בעל תעודה של סופר ממכון משמרת סת״ם בראשות הרב קליין בבני ברק, וכן תעודה של סופר ומגיה מוסמך ממכון יד רפאל של הרב מועלם.`
+        : `Owner of the Makor Chochma stam institute, a kollel avrech at night and working in stam by day, thank G-d, ${SITE.yearsExperience} years of blessed work. I hold a sofer certificate from Mishmeret Stam, headed by Rabbi Klein in Bnei Brak, and a certified sofer and magiah certificate from Yad Rafael under Rabbi Moalem.`,
       line: isHe
-        ? "הסת״ם מגיע מהסופר שכותב אותו, עם שם, ובשיחה לפני שסוגרים."
-        : "The stam comes from the sofer who writes it, with a name, and a call before you close.",
+        ? "אני מזמין אתכם לפגישת ייעוץ שבה אכיר אתכם ואת משפחתכם, ואתן לכם את הכלים והידע הנחוצים: למה חובה לשים לב כאשר קונים ס״ת ואיזה דגשים צריך לקחת בחשבון. כך נוכל יחד להתאים לכם את הס״ת המהודר ביותר, בדיוק בשבילכם."
+        : "I invite you to a consultation where I will get to know you and your family, and give you the tools and knowledge you need: what to watch for when buying a Sefer Torah and which points to consider. Together we will match the most mehudar Sefer Torah, exactly for you.",
       yearsLabel: isHe ? "שנות כתיבה" : "years of writing",
       certPending: isHe ? "" : "",
     },
-    /** Wedge — us vs anonymous online buy (no competitor names) */
     whyUs: {
-      eyebrow: isHe ? "למה אצלנו" : "Why here",
+      eyebrow: isHe ? "מה מייחד את ספרי התורה" : "What sets these Sifrei Torah apart",
       h2: isHe
-        ? "לקנות סת״ם בלחיצה, או לדעת מי כותב"
-        : "Buy stam with a click, or know who writes",
+        ? "הייחודיות של ספרי התורה שלי"
+        : "What makes my Sifrei Torah distinct",
       lead: isHe
-        ? "באתרים רבים קונים סת״ם כמו מוצר בעגלה. כאן מתחילים משיחה עם מי שכותב: תפילין, מזוזה, מגילה או ספר תורה — ומקבלים בהירות על הידור ומחיר לפני שסוגרים."
-        : "On many sites you buy stam like a cart product. Here you start with a call to the person who writes: tefillin, mezuzah, megillah or Sefer Torah — and get clarity on hidur and price before you close.",
-      themLabel: isHe ? "קנייה אונליין טיפוסית" : "Typical online purchase",
-      usLabel: isHe ? "מכון מקור חכמה" : "Makor Chochma",
+        ? "מומחה בכתיבת ספרי תורה בכל הגדלים, מקטנים ועד גדולים: 42 ס״מ (שורה 7 מ״מ), 50 ס״מ (שורה 8.5 מ״מ) ו־56 ס״מ (שורה 10 מ״מ)."
+        : "Expert in writing Sifrei Torah in every size, small to large: 42 cm (7 mm line), 50 cm (8.5 mm line) and 56 cm (10 mm line).",
+      themLabel: isHe ? "מה חשוב לבדוק" : "What to check",
+      usLabel: isHe ? "בספרי התורה שלי" : "In my Sifrei Torah",
       rows: isHe
         ? [
-            { them: "מוצר בעגלה, סגירה מרחוק", us: "שיחה עם הרב יגאל, בלי התחייבות" },
-            { them: "לא ברור מי כתב את הקלף", us: `הרב יגאל עמרני · ${SITE.yearsExperience} שנה על הקלף` },
-            { them: "לחץ לסגור מרחוק", us: "פגישה באלעד, פנים אל פנים" },
-            { them: "«מהודר» בלי שם מגיה", us: "מוסמך משמרת סת״ם ויד רפאל · מלמד סופרים" },
+            { them: "מועד המסירה", us: "הס״ת מוכן בזמן שנקבע, וללא עיכובים" },
+            { them: "חומרי הגלם", us: "מהקלף ועד הדיו, מהסוג המהודר ביותר, עם תעודת כשרות" },
+            { them: "הסופר", us: "בעל ניסיון רב, עם המלצות רבות מפי רבנים רבים" },
+            { them: "הכתב", us: "כתיבה יפה, ייחודית ומדויקת" },
           ]
         : [
-            { them: "Product in a cart, close remotely", us: "A call with Rabbi Yigal, no obligation" },
-            { them: "Unclear who wrote the parchment", us: `Rabbi Yigal Amarani · ${SITE.yearsExperience} years on the parchment` },
-            { them: "Pressure to close remotely", us: "Meet in Elad, face to face" },
-            { them: "“Mehudar” with no magiah named", us: "Mishmeret Stam & Yad Rafael · trains sofrim" },
+            { them: "Delivery date", us: "Ready on the agreed date, without delays" },
+            { them: "Raw materials", us: "From klaf to ink, the most mehudar kind, with a kashrut certificate" },
+            { them: "The sofer", us: "Long experience, with many recommendations from many rabbis" },
+            { them: "The script", us: "Beautiful, distinctive and precise writing" },
           ],
       proof: isHe
-        ? "מה מקבלים בשיחה: מי כותב · רמת הידור · טווח מחיר · האם פגישה באלעד מתאימה"
-        : "What the call covers: who writes · hidur level · price range · whether an Elad meeting fits",
+        ? "✓ עשרות המלצות חמות מלקוחות מרוצים"
+        : "✓ Dozens of warm recommendations from satisfied clients",
       cta: isHe ? "התקשרו עכשיו" : "Call now",
       ctaSecondary: isHe ? "השאירו פרטים" : "Leave your details",
     },
     statement: isHe
-      ? "מחפשים תפילין, מזוזות, מגילה, ספר תורה או פיטום הקטורת, ולא רוצים לקנות בלחיצה. רוצים לדעת מי כותב, מה רמת ההידור, ואיך הקלף מרגיש ביד. במכון מקור חכמה: דיו, קלף, ושיחה עם הסופר לפני שסוגרים."
-      : "You’re looking for tefillin, mezuzot, a megillah, Sefer Torah or Pitum HaKetoret, and don’t want to buy with a click. You want to know who writes, what hidur level, and how the klaf feels in hand. At Makor Chochma: ink, parchment, and a talk with the sofer before you close.",
+      ? `סופר הסת״ם המומחה ${SITE.contactName} מזמין אתכם לזכות במצוות ספר תורה, כשר וייחודי, למהדרין מן המהדרין.`
+      : `Expert sofer stam ${SITE.contactNameEn} invites you to merit the mitzvah of a Sefer Torah, kosher and distinctive, mehudar of the mehudar.`,
     quote: isHe
-      ? "אני כותב על הקלף בעצמי, מהשיחה הראשונה עד שהדבר אצלכם."
-      : "I write on the parchment myself, from the first call until it’s with you.",
+      ? "אני דואג שספרי התורה שלי יהיו ברמה הגבוהה, האיכותית והמהודרת ביותר, על פי כל הדעות."
+      : "I make sure my Sifrei Torah are of the highest, finest and most mehudar standard, according to all opinions.",
     craft: {
-      h2: isHe ? "משיחה עד סת״ם ביד" : "From a call to stam in hand",
+      h2: isHe ? "מן השיחה עד הסת״ם ביד" : "From the call to stam in hand",
       lead: isHe
-        ? "ארבעה שלבים, מסופר על הקלף."
-        : "Four stages, told on the parchment.",
+        ? "ארבעה שלבים, כפי שהם נעשים בסדנה."
+        : "Four stages, as they are done in the atelier.",
       cta: isHe ? "השאירו פרטים" : "Leave your details",
       steps: isHe
         ? [
-            { n: "01", title: "שיחה על מה שצריך", body: "תפילין, מזוזות, מגילה, ספר תורה או פיטום הקטורת: מבהירים יחד מה מתאים." },
-            { n: "02", title: "קלף ודיו ביד", body: "כתיבה ידנית על קלף, לא הדפסה. הסופר שדיברתם איתו הוא שכותב." },
-            { n: "03", title: "הגהה וליווי", body: "בדיקות, הסבר על ההידור, ושקיפות מולכם בכל שלב." },
-            { n: "04", title: "פגישה באלעד", body: "סוגרים פנים אל פנים וממשיכים משם." },
+            { n: "01", title: "שיחת ייעוץ", body: "מבהירים יחד מה נדרש: תפילין, מזוזות, מגילה, ספר תורה או פיטום הקטורת." },
+            { n: "02", title: "כתיבה על הקלף", body: "כתיבת יד בדיו על קלף, לא הדפסה. הסופר שדיברתם איתו הוא שכותב." },
+            { n: "03", title: "הגהה ובדיקות", body: "הגהה בידי סופר ומגיה מוסמך, ופירוט על ההידור לפני שיוצא אליכם." },
+            { n: "04", title: "פגישה באלעד", body: "סוגרים פנים אל פנים בסדנה, וממשיכים משם." },
           ]
         : [
-            { n: "01", title: "A call about what you need", body: "Tefillin, mezuzot, a megillah, Sefer Torah or Pitum HaKetoret: we clarify together what fits." },
-            { n: "02", title: "Parchment and ink by hand", body: "Handwriting on klaf, never print. The sofer you spoke with is the one who writes." },
-            { n: "03", title: "Proofing and guidance", body: "Checks, a clear hidur explanation, and transparency at every step." },
-            { n: "04", title: "Meeting in Elad", body: "Close face to face and continue from there." },
+            { n: "01", title: "Consult call", body: "Together we clarify what is needed: tefillin, mezuzot, megillah, Sefer Torah or Pitum HaKetoret." },
+            { n: "02", title: "Writing on the klaf", body: "Handwriting in ink on parchment, never print. The sofer you spoke with is the one who writes." },
+            { n: "03", title: "Proofing and checks", body: "Proofing by a certified sofer and magiah, with hidur explained before it leaves to you." },
+            { n: "04", title: "Meeting in Elad", body: "We close face to face at the atelier, and continue from there." },
           ],
     },
     services: {
-      h2: isHe ? "מה כותבים ומספקים אצלנו" : "What we write and supply",
+      h2: isHe ? "מה נכתב ומסופק אצלנו" : "What is written and supplied here",
       lead: isHe
-        ? "בחרו נושא אחד: תפילין, מזוזות, מגילות, ספרי תורה, פיטום או ייעוץ. הבחירה נשמרת לטופס ולואטסאפ."
-        : "Pick one topic: tefillin, mezuzot, megillot, Sifrei Torah, Pitum or advice. It carries to the form and WhatsApp.",
+        ? "בחרו תחום אחד: תפילין, מזוזות, מגילות, ספרי תורה, פיטום או שיחת ייעוץ. הבחירה נשמרת לטופס ולואטסאפ."
+        : "Choose one area: tefillin, mezuzot, megillot, Sifrei Torah, Pitum or a consult call. Your choice carries to the form and WhatsApp.",
       selected: isHe ? "נבחר" : "Selected",
       hint: isHe
         ? "נשמר לטופס ולואטסאפ. אפשר לשנות לפני השליחה."
-        : "Saved for the form and WhatsApp. You can change it before sending.",
+        : "Saved for the form and WhatsApp. You may change it before sending.",
     },
     testimonials: {
       h2: isHe
-        ? "מה אומרים לקוחות שבחרו להפקיד את הסת״ם שלהם בידיים טובות?"
-        : "What clients say after trusting their stam to careful hands",
-      moreTitle: isHe ? "לקוחות נוספים משתפים" : "More clients share",
+        ? "עשרות לקוחות מספרים"
+        : "Dozens of clients tell their story",
+      moreTitle: isHe ? "עוד המלצות" : "More recommendations",
       prev: isHe ? "הקודם" : "Previous",
       next: isHe ? "הבא" : "Next",
-      swipeHint: isHe ? "החליקו לראות עוד המלצות" : "Swipe for more testimonials",
+      swipeHint: isHe ? "החליקו לעוד המלצות" : "Swipe for more recommendations",
     },
     faq: {
-      h2: isHe ? "שאלות לפני שמזמינים סת״ם" : "Questions before you order stam",
-      sidePhotoCaption: isHe ? "כתיבה ידנית על קלף" : "Hand writing on parchment",
-      sideTrustTitle: isHe ? "לפני השיחה" : "Before you call",
+      h2: isHe ? "שאלות לפני שבוחרים סת״ם" : "Questions before choosing stam",
+      sidePhotoCaption: isHe ? "כתיבת יד על קלף" : "Handwriting on parchment",
+      sideTrustTitle: isHe ? "לפני השיחה" : "Before the call",
       sideTrust: isHe
         ? [
             "תפילין · מזוזות · מגילות · ספרי תורה · פיטום",
-            "כתיבת הרב יגאל, משמרת סת״ם ויד רפאל",
-            "שיחה קצרה, ואז פגישה באלעד",
+            `כתיבת ${SITE.contactName} · משמרת סת״ם ויד רפאל`,
+            "שיחת ייעוץ, ואז פגישה באלעד אם מתאים",
           ]
         : [
             "Tefillin · mezuzot · megillot · Sifrei Torah · Pitum",
-            "Written by Rabbi Yigal, Mishmeret Stam & Yad Rafael",
-            "Short call, then meet in Elad",
+            `Written by ${SITE.contactNameEn} · Mishmeret Stam & Yad Rafael`,
+            "Consult call, then a meeting in Elad if it fits",
           ],
-      sideNextTitle: isHe ? "רוצים תשובה מהירה?" : "Want a quick answer?",
+      sideNextTitle: isHe ? "רוצים מענה מהיר?" : "Prefer a quick reply?",
       sideNextLead: isHe
         ? "כתבו בוואטסאפ או השאירו פרטים, ונחזור לתיאום שיחה."
-        : "WhatsApp us or leave details, and we’ll schedule a call.",
+        : "Write on WhatsApp or leave details, and we will return to schedule a call.",
       sideCtaForm: isHe ? "להשארת פרטים" : "Leave details",
       sideCtaWa: isHe ? "וואטסאפ" : "WhatsApp",
       sideMetaHours: isHe ? SITE.hoursHe : SITE.hoursEn,
@@ -165,27 +165,27 @@ export function getCopy(locale: Locale) {
         ? [
             {
               q: "מה אפשר להזמין אצלכם?",
-              a: "תפילין, מזוזות, מגילות, ספרי תורה ופיטום הקטורת. בשיחה מבהירים מה מתאים, ואז נפגשים באלעד אם צריך.",
+              a: "תפילין, מזוזות, מגילות, ספרי תורה ופיטום הקטורת. בשיחה מבהירים מה מתאים, ואם נדרש, נפגשים באלעד.",
             },
             {
               q: "מי כותב את הסת״ם?",
-              a: `הרב יגאל עמרני, סופר סת״ם עם ${SITE.yearsExperience} שנות כתיבה, מוסמך משמרת סת״ם ומכון יד רפאל, גם מכשיר סופרים. בשיחה תשמעו בדיוק מה נכתב ומה נבדק.`,
+              a: `${SITE.contactName}, סופר סת״ם עם ${SITE.yearsExperience} שנות כתיבה, מוסמך משמרת סת״ם ומכון יד רפאל, ומכשיר סופרים. בשיחה תשמעו בדיוק מה נכתב ומה נבדק.`,
             },
             {
-              q: "איך אדע מה רמת ההידור?",
-              a: "לא כותבים «מהודר» בלי הסבר. בשיחה ובפגישה מקבלים פירוט על הקלף, הכתיבה והבדיקות, לפי מה שמתאים לכם.",
+              q: "באילו גדלים נכתבים ספרי התורה?",
+              a: "בכל הגדלים, מקטנים ועד גדולים: 42 ס״מ (שורה 7 מ״מ), 50 ס״מ (שורה 8.5 מ״מ) ו־56 ס״מ (שורה 10 מ״מ).",
             },
             {
-              q: "איך בוחרים מה מתאים?",
-              a: "כל הזמנה לפי הידור וצרכים: תפילין, מזוזה או ספר תורה. בשיחה קצרה מבהירים יחד, ואם מתאים נפגשים באלעד.",
+              q: "אתם כותבים גם ספר תורה תימני?",
+              a: "כן. זכיתי לביקור בביתו של הרב הגאון הרב עזריה בסיס זצוק״ל, שהדריך אותי אישית איזה נוסח ראוי לכתיבת ספר תורה תימני לפי כל הדעות, שיתאים גם לשיטת הרא״ש והרמב״ם. ב״ה יש לי ניסיון גדול בכל הנוסחים, כולל שינויי האותיות הלפופות ושאר האותיות לפי מסורת יהדות תימן.",
             },
             {
-              q: "למה לא לקנות סת״ם בלחיצה כמו כולם?",
-              a: "כי כאן מדברים עם הסופר שכותב. יודעים מי כתב, מה נבדק, ואיך ממשיכים, לפני שסוגרים.",
+              q: "למה אין מחירים באתר?",
+              a: "זו עסקה לפי הידור וצורך. קודם מבינים בשיחת ייעוץ מה מתאים, אחר כך נפגשים באלעד וסוגרים שם, בלי לחץ אונליין.",
             },
             {
               q: "איך מתקדמים בפועל?",
-              a: "משאירים פרטים או כותבים בוואטסאפ, עוברים לשיחה קצרה, ואם מתאים קובעים פגישה באלעד.",
+              a: "משאירים פרטים או כותבים בוואטסאפ, עוברים לשיחת ייעוץ, ואם מתאים קובעים פגישה בסדנה באלעד.",
             },
             {
               q: "יש משלוחים?",
@@ -198,65 +198,65 @@ export function getCopy(locale: Locale) {
           ]
         : [
             {
-              q: "What can I order?",
-              a: "Tefillin, mezuzot, megillot, Sifrei Torah and Pitum HaKetoret. On the call we clarify what fits, then meet in Elad if needed.",
+              q: "What may be ordered?",
+              a: "Tefillin, mezuzot, megillot, Sifrei Torah and Pitum HaKetoret. On the call we clarify what fits, and if needed we meet in Elad.",
             },
             {
               q: "Who writes the stam?",
-              a: `Rabbi Yigal Amarani, a sofer with ${SITE.yearsExperience} years of writing, certified by Mishmeret Stam and Yad Rafael, who also trains sofrim. On the call you’ll hear exactly what is written and what is checked.`,
+              a: `${SITE.contactNameEn}, a sofer with ${SITE.yearsExperience} years of writing, certified by Mishmeret Stam and Yad Rafael, who also trains sofrim. On the call you will hear exactly what is written and what is checked.`,
             },
             {
-              q: "How do I know the hidur level?",
-              a: "We don’t say “mehudar” without explaining. On the call and in the meeting you get detail on the klaf, writing, and checks, matched to what fits you.",
+              q: "Which sizes are Sifrei Torah written in?",
+              a: "Every size, small to large: 42 cm (7 mm line), 50 cm (8.5 mm line) and 56 cm (10 mm line).",
             },
             {
-              q: "How do you choose what fits?",
-              a: "Every order is by hidur and needs: tefillin, mezuzah or Sefer Torah. On a short call we clarify together, then meet in Elad if it fits.",
+              q: "Do you write Yemenite Sifrei Torah?",
+              a: "Yes. I merited a visit to the home of HaRav HaGaon Rabbi Azariah Basis zt\"l, who personally guided me on the proper nusach for a Yemenite Sefer Torah according to all opinions, matching the Rosh and the Rambam. Thank G-d I have wide experience in every nusach, including the lefufot letters and others per Yemenite tradition.",
             },
             {
-              q: "Why not buy stam online like everyone else?",
-              a: "Because here you speak with the sofer who writes. You know who wrote, what was checked, and how you continue, before you close.",
+              q: "Why are there no prices on the site?",
+              a: "This is an order by hidur and need. First we clarify on a consult call what fits, then we meet in Elad and close there, without online pressure.",
             },
             {
               q: "How does the process work?",
-              a: "Leave details or WhatsApp, have a short call, and if it’s a fit we schedule a meeting in Elad.",
+              a: "Leave details or write on WhatsApp, hold a consult call, and if it fits we schedule a meeting at the atelier in Elad.",
             },
             {
-              q: "Do you ship?",
+              q: "Is delivery available?",
               a: "Yes, by arrangement, especially Pitum HaKetoret and items agreed on the call.",
             },
             {
-              q: "When can I visit?",
+              q: "When may I visit?",
               a: `By appointment, ${SITE.hoursEn}. ${SITE.addressEn}.`,
             },
           ],
     },
     form: {
-      h2: isHe ? "שיחה קצרה. בלי התחייבות." : "A short call. No obligation.",
+      h2: isHe ? "השאירו פרטים ונחזור אליכם בהקדם" : "Leave your details and we will get back to you soon",
       lead: isHe
-        ? "שם וטלפון. נחזור לתיאום שיחה על תפילין, מזוזות, מגילה, ספר תורה או פיטום, ואם מתאים גם לפגישה באלעד."
-        : "Name and phone. We’ll call about tefillin, mezuzot, megillah, Sefer Torah or Pitum, then meet in Elad if it fits.",
+        ? "השאירו שם וטלפון. נחזור לתיאום שיחה על תפילין, מזוזות, מגילה, ספר תורה או פיטום, ואם מתאים גם לפגישה באלעד."
+        : "Leave your name and phone. We will return to schedule a call about tefillin, mezuzot, megillah, Sefer Torah or Pitum, and a meeting in Elad if it fits.",
       name: isHe ? "שם מלא" : "Full name",
       phone: isHe ? "טלפון נייד" : "Mobile phone",
       email: isHe ? "אימייל (אופציונלי)" : "Email (optional)",
       errorEmail: isHe ? "בדקו את כתובת המייל." : "Check the email address.",
       interest: isHe ? "במה להתמקד? (אופציונלי)" : "Focus area (optional)",
-      submit: isHe ? "שלחו, ונחזור לשיחה" : "Send, and we’ll call you back",
+      submit: isHe ? "חזור אליי" : "Call me back",
       submitting: isHe ? "שולחים…" : "Sending…",
-      successTitle: isHe ? "תודה, הפרטים אצלנו" : "Thank you, we have your details",
+      successTitle: isHe ? "מצוין! קיבלתי את הפרטים." : "Excellent! I have your details.",
       success: isHe
-        ? "ניצור קשר לתיאום שיחה. אם נוח עכשיו, התקשרו או כתבו בוואטסאפ."
-        : "We’ll call to schedule a talk. Prefer now? Call or WhatsApp.",
+        ? "אצור קשר בהקדם ואתן מענה מקצועי לכל שאלה."
+        : "I will be in touch soon with a professional answer to every question.",
       successSteps: isHe
         ? [
-            "שיחה קצרה, בלי התחייבות",
-            "אם מתאים, קובעים פגישה באלעד",
-            "הפרטים נסגרים בפגישה באלעד",
+            "שיחת ייעוץ קצרה",
+            "אם מתאים, קובעים פגישה בסדנה באלעד",
+            "הפרטים נסגרים בפגישה מול הסופר",
           ]
         : [
-            "A short call, no obligation",
-            "If it’s a fit, we schedule a meeting in Elad",
-            "Details are finalized in the Elad meeting",
+            "A short consult call",
+            "If it fits, we schedule a meeting at the atelier in Elad",
+            "Details are finalized in the meeting with the sofer",
           ],
       successCall: isHe ? "התקשרו עכשיו" : "Call now",
       successWa: isHe ? "וואטסאפ עכשיו" : "WhatsApp now",
@@ -274,8 +274,11 @@ export function getCopy(locale: Locale) {
         ? "שגיאת אבטחת מקור. רעננו את העמוד (Ctrl+Shift+R) ונסו שוב."
         : "Origin security error. Hard-refresh and try again.",
       errorTurnstile: isHe
-        ? "אימות Cloudflare נכשל בשרת. רעננו ונסו שוב. אם חוזר — בדקו Secret Key ב־Vercel."
-        : "Cloudflare check failed on the server. Refresh and retry. If it persists, re-check the Secret Key in Vercel.",
+        ? "סמנו את וי של Cloudflare מעל הכפתור, ואז שלחו."
+        : "Check the Cloudflare box above the button, then send.",
+      errorTurnstileConfig: isHe
+        ? "תקלת אימות זמנית. רעננו את העמוד ונסו שוב."
+        : "Temporary verification issue. Refresh the page and try again.",
       errorRate: isHe
         ? "נשלחו יותר מדי פניות. נסו שוב בעוד כמה דקות."
         : "Too many requests. Try again in a few minutes.",
@@ -297,22 +300,22 @@ export function getCopy(locale: Locale) {
       wa: isHe ? "וואטסאפ" : "WhatsApp",
     },
     portfolio: {
-      h2: isHe ? "מה יוצא מהסדנה" : "What leaves the atelier",
+      h2: isHe ? "מן הסדנה, בכתיבת הסופר" : "From the atelier, written by the sofer",
       lead: isHe
-        ? "תפילין, מזוזות, מגילות וספרי תורה מהסדנה."
-        : "Tefillin, mezuzot, megillot and Sifrei Torah from the atelier.",
+        ? "תפילין, מזוזות, מגילות וספרי תורה בכתיבת יד על קלף, כפי שיוצאים מתחת יד הסופר."
+        : "Tefillin, mezuzot, megillot and Sifrei Torah handwritten on klaf, as they leave the sofer’s hand.",
       items: isHe
         ? [
-            { title: "תפילין", blurb: "פרשיות בכתיבת הסופר, רש״י או ר״ת, בשיחה" },
-            { title: "מזוזות", blurb: "קלף לבית, למשרד ולשמחות" },
-            { title: "מגילות", blurb: "כתיבה ביד על קלף" },
-            { title: "ספר תורה ספרדי", blurb: "בתיק כסף, לקהילה ולמשפחה" },
+            { title: "תפילין", blurb: "פרשיות בכתיבת יד, רש״י או ר״ת, ההידור נקבע בשיחה" },
+            { title: "מזוזות", blurb: "קלף שנכתב ונבדק, לבית, למשרד ולשמחות" },
+            { title: "מגילות", blurb: "מגילת אסתר בכתיבת יד על קלף" },
+            { title: "ספר תורה ספרדי", blurb: "בתיק כסף, לקהילה ולמשפחה, בתיאום" },
           ]
         : [
-            { title: "Tefillin", blurb: "Parchments by the sofer, Rashi or R\"T, chosen on the call" },
-            { title: "Mezuzot", blurb: "Klaf for home, office, and celebrations" },
-            { title: "Megillot", blurb: "Handwriting on parchment" },
-            { title: "Sephardic Sefer Torah", blurb: "In a silver tik, for community and family" },
+            { title: "Tefillin", blurb: "Handwritten parashiyot, Rashi or R\"T, hidur set on the call" },
+            { title: "Mezuzot", blurb: "Klaf written and checked, for home, office, and celebrations" },
+            { title: "Megillot", blurb: "Megillat Esther handwritten on parchment" },
+            { title: "Sephardic Sefer Torah", blurb: "In a silver tik, for community and family, by arrangement" },
           ],
     },
     navPages: {
@@ -325,21 +328,21 @@ export function getCopy(locale: Locale) {
       contact: isHe ? "צור קשר" : "Contact",
     },
     waPrefillGeneral: isHe
-      ? "שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה ואשמח לשיחה על סת״ם."
-      : "Hello Rabbi Yigal, I found Makor Chochma online and would like to talk about stam.",
+      ? "שלום הרב יגאל, פניתי דרך אתר מכון מקור חכמה ואשמח לשיחת ייעוץ על סת״ם."
+      : "Hello Rabbi Yigal, I reached you through the Makor Chochma site and would appreciate a consult call about stam.",
     footer: {
-      miniH2: isHe ? "רוצים סת״ם? מתחילים בשיחה." : "Want stam? Start with a call.",
+      miniH2: isHe ? "צרו קשר" : "Contact us",
       miniLead: isHe
-        ? "שיחה קצרה על מה שצריך: תפילין, מזוזות, מגילה, ספר תורה או פיטום, ואם מתאים גם פגישה באלעד."
-        : "A short call about what you need: tefillin, mezuzot, megillah, Sefer Torah or Pitum, then Elad if it fits.",
+        ? "בואו לבקר בסדנה באלעד, בתיאום מראש, או התקשרו ונתאם שיחת ייעוץ."
+        : "Come visit the atelier in Elad by appointment, or call and we will schedule a consultation.",
       miniCtaCall: isHe ? "התקשרו עכשיו" : "Call now",
       miniCtaConsult: isHe ? "השאירו פרטים" : "Leave your details",
       navTitle: isHe ? "ניווט" : "Navigate",
       contactTitle: isHe ? "יצירת קשר" : "Contact",
       legalTitle: isHe ? "מידע משפטי" : "Legal",
       offlineDeal: isHe
-        ? "ההזמנה נסגרת בשיחה ובפגישה מול הסופר."
-        : "The order is finalized on the call and in the meeting with the sofer.",
+        ? "ההזמנה נסגרת בשיחה ובפגישה מול הסופר, לא דרך האתר."
+        : "The order is finalized on the call and in the meeting with the sofer, not through the site.",
       accessibility: isHe ? "נגישות" : "Accessibility",
       privacy: isHe ? "פרטיות" : "Privacy",
       terms: isHe ? "תנאי שימוש" : "Terms of use",
