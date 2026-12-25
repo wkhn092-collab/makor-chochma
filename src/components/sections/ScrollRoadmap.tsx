@@ -371,7 +371,7 @@ export function ScrollRoadmap({ copy }: Props) {
         Same shell as lawyer LegalRoadmap: copy on top, thumbs+sine path at bottom.
         Extra mobile pb clears sticky + WhatsApp.
       */}
-      <div className="relative z-10 mx-auto flex h-[100svh] max-h-[100svh] max-w-4xl flex-col px-4 pb-[max(8.5rem,calc(env(safe-area-inset-bottom)+7.25rem))] pt-[max(1.25rem,env(safe-area-inset-top))] md:max-w-5xl md:px-6 md:pb-10 md:pt-10">
+      <div className="relative z-10 mx-auto flex h-[100svh] max-h-[100svh] max-w-4xl flex-col px-4 pb-[max(8.5rem,calc(env(safe-area-inset-bottom)+7.25rem))] pt-[max(1.25rem,env(safe-area-inset-top))] md:max-w-5xl md:px-6 md:pb-10 md:pt-[6.25rem]">
         {/* Story — lawyer layout: in-flow AnimatePresence (no absolute → no stuck opacity:0) */}
         <div className="mx-auto mt-[min(6vh,2.75rem)] w-full max-w-2xl shrink-0 text-center md:mt-0">
           <p className="text-caption font-medium tracking-[0.28em] text-gold uppercase">

@@ -2,7 +2,6 @@
 
 import { headers } from "next/headers";
 import { leadSchema } from "@/lib/validation/lead";
-import { verifyTurnstile } from "@/lib/turnstile";
 import { rateLimitOk } from "@/lib/rate-limit";
 import { persistLead } from "@/lib/sanity";
 import { sendLeadEmail } from "@/lib/mail";
@@ -14,10 +13,8 @@ export type SubmitLeadResult =
   | { ok: true }
   | {
       ok: false;
-      code: "validation" | "bot" | "rate" | "server" | "origin" | "turnstile";
+      code: "validation" | "bot" | "rate" | "server" | "origin";
       field?: string;
-      /** Cloudflare siteverify error-codes — for debugging key mismatch */
-      detail?: string;
     };
 
 export async function submitLead(
@@ -63,6 +60,7 @@ export async function submitLead(
 
   const data = parsed.data;
   const ip =
+    h.get("cf-connecting-ip")?.trim() ||
     h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
     h.get("x-real-ip") ||
     "unknown";
@@ -75,25 +73,9 @@ export async function submitLead(
     return { ok: false, code: "rate" };
   }
 
-  const turnstile = await verifyTurnstile(data.turnstileToken, ip);
-  if (!turnstile.ok) {
-    console.error("[lead] turnstile rejected", {
-      hasToken: Boolean(data.turnstileToken),
-      tokenLen: data.turnstileToken?.length ?? 0,
-      errors: turnstile.errors,
-      kind: turnstile.kind,
-    });
-    return {
-      ok: false,
-      code: "turnstile",
-      // Only expose coarse kind to the client — never raw Cloudflare codes
-      detail: turnstile.kind ?? "unknown",
-    };
-  }
-
   try {
     const persisted = await persistLead(data, {
-      turnstilePassed: true,
+      turnstilePassed: false,
       userAgent: ua,
     });
     if (!persisted.ok) {

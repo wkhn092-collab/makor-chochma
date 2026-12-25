@@ -31,12 +31,11 @@ const FAN_CARDS: FanCardData[] = [
   { src: SITE_IMAGES.craft[0]!.src, titleHe: "שיחת ייעוץ", titleEn: "Consultation", fit: "cover", position: SITE_IMAGES.craft[0]!.thumbFocus },
   { src: SITE_IMAGES.craft[1]!.src, titleHe: "קלף ודיו", titleEn: "Ink & parchment", fit: "cover", position: SITE_IMAGES.craft[1]!.thumbFocus },
   { src: SITE_IMAGES.craft[2]!.src, titleHe: "הגהה", titleEn: "Proofing", fit: "cover", position: SITE_IMAGES.craft[2]!.thumbFocus },
+  { src: SITE_IMAGES.hero.src, titleHe: "ספרי תורה", titleEn: "Sifrei Torah", fit: "cover", position: "45% 14%" },
   { src: SITE_IMAGES.portfolio[0]!.src, titleHe: "תפילין", titleEn: "Tefillin", fit: "contain", product: true },
-  { src: SITE_IMAGES.hero.src, titleHe: "מקור חכמה", titleEn: "Makor Chochma", fit: "cover", position: "45% 14%" },
   { src: SITE_IMAGES.portfolio[1]!.src, titleHe: "מזוזות", titleEn: "Mezuzot", fit: "contain", product: true },
   { src: SITE_IMAGES.portfolio[2]!.src, titleHe: "מגילות", titleEn: "Megillot", fit: "contain", product: true },
-  { src: SITE_IMAGES.portfolio[3]!.src, titleHe: "ספרי תורה", titleEn: "Sifrei Torah", fit: "cover" },
-  { src: SITE_IMAGES.craft[3]!.src, titleHe: "פגישה באלעד", titleEn: "Meeting in Elad", fit: "cover", position: SITE_IMAGES.craft[3]!.thumbFocus },
+  { src: SITE_IMAGES.ketoret.src, titleHe: "פיטום הקטורת", titleEn: "Pitum HaKetoret", fit: "contain", product: true },
 ];
 
 function FanCard({
@@ -102,7 +101,7 @@ export function HeroFan({ locale }: Props) {
   return (
     <div className="mc-hero-fan-viewport" aria-hidden="true">
       <div className="mc-hero-fan-track">
-        {[0, 1].map((copy) => (
+        {[0, 1, 2].map((copy) => (
           <div key={`copy-${copy}`} className="mc-hero-fan mc-hero-fan-group">
             {FAN_CARDS.map((card, index) => (
               <FanCard

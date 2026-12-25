@@ -315,7 +315,7 @@ function buildCustomerConfirmHtml(opts: {
         <p dir="rtl" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};direction:rtl;text-align:right;">
           ציינתם: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
           נחזור אליכם לשיחה קצרה, בלי התחייבות.
-          מענים בין ${ltrIsolate("13:30")} ל־${ltrIsolate("20:30")}, בתיאום מראש.${RLM}
+          מענים בין ${ltrIsolate("14:00")} ל־${ltrIsolate("20:00")}, בתיאום מראש.${RLM}
         </p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;direction:rtl;">
           <tr>
@@ -358,7 +358,7 @@ function buildCustomerConfirmHtml(opts: {
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};">
         You noted: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
         We'll call you for a short talk, no obligation.
-        We answer between 13:30 and 20:30, by appointment.
+        We answer between 14:00 and 20:00, by appointment.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;">
         <tr>

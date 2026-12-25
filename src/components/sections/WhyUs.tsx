@@ -84,9 +84,6 @@ export function WhyUs({ copy }: Props) {
               {copy.whyUs.ctaSecondary}
             </Link>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-bronze">
-            {copy.hero.micro}
-          </p>
         </Reveal>
       </div>
     </section>

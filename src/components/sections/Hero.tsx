@@ -33,7 +33,6 @@ function FactsStrip({ facts }: { facts: string[] }) {
  * Full-bleed LCP photo + centered copy + responsive fan (3 mobile / 9 desktop).
  */
 export function Hero({ copy }: Props) {
-  const brand = copy.locale === "he" ? SITE.brand : SITE.brandEn;
   const heroAlt =
     copy.locale === "he" ? SITE_IMAGES.hero.altHe : SITE_IMAGES.hero.altEn;
   const isHe = copy.locale === "he";
@@ -43,11 +42,11 @@ export function Hero({ copy }: Props) {
       ? [
           "ספרי תורה ספרדים",
           "ספרי תורה תימנים",
-          "42 · 50 · 56 ס״מ",
+          "ספרי תורה במבחר גדלים, ממידה 36 ס״מ עד 60 ס״מ",
           "תפילין",
           "מזוזות",
           "מגילות",
-          brand,
+          "פיטום הקטורת",
           "אלעד",
           `${SITE.yearsExperience} שנות ניסיון`,
           "משמרת סת״ם",
@@ -56,11 +55,11 @@ export function Hero({ copy }: Props) {
       : [
           "Sephardic Sifrei Torah",
           "Yemenite Sifrei Torah",
-          "42 · 50 · 56 cm",
+          "Sifrei Torah in a range of sizes, from 36 cm to 60 cm",
           "Tefillin",
           "Mezuzot",
           "Megillot",
-          brand,
+          "Pitum HaKetoret",
           "Elad",
           `${SITE.yearsExperience} years of experience`,
           "Mishmeret Stam",
@@ -121,6 +120,8 @@ export function Hero({ copy }: Props) {
 
       <span className="sr-only">{heroAlt}</span>
 
+      <div className="flex-1 md:hidden" aria-hidden="true" />
+
       {/* Copy sits at the kippah — not floating above the head */}
       <div
         className="relative z-30 mx-auto flex w-full max-w-[1180px] shrink-0 flex-col px-4 sm:px-6"
@@ -137,11 +138,11 @@ export function Hero({ copy }: Props) {
             }}
           />
           <p
-            className="mc-hero-in font-display text-[1.05rem] font-bold text-[var(--gold-deep)] sm:text-[1.2rem] md:text-[1.75rem] md:[text-shadow:0_1px_2px_rgb(247_244_239/1),0_0_14px_rgb(247_244_239/1),0_0_28px_rgb(247_244_239/0.9)]"
+            className="mc-hero-in mb-2.5 font-display text-[1.35rem] font-bold text-[var(--gold-deep)] [text-shadow:0_1px_2px_rgb(247_244_239/1),0_0_12px_rgb(247_244_239/1)] sm:text-[1.45rem] md:mb-0 md:text-[1.75rem] md:[text-shadow:0_1px_2px_rgb(247_244_239/1),0_0_14px_rgb(247_244_239/1),0_0_28px_rgb(247_244_239/0.9)]"
             style={{ "--d": "60ms" } as CSSProperties}
           >
             {copy.hero.verse}
-            <span className="ms-2 text-[0.72rem] font-medium text-bronze sm:text-[0.8rem] md:text-[1.05rem] md:font-semibold md:text-ink/80">
+            <span className="ms-2 inline-block rounded-full bg-parchment/85 px-2 py-0.5 align-middle text-[0.9rem] font-bold text-ink [text-shadow:none] sm:text-[0.95rem] md:text-[1.05rem]">
               ({copy.hero.verseSource})
             </span>
           </p>
@@ -188,8 +189,8 @@ export function Hero({ copy }: Props) {
           <HeroFan locale={copy.locale} />
           <p className="sr-only">
             {isHe
-              ? "רגעים מהסדנה: ייעוץ, כתיבה, הגהה ופגישה"
-              : "Atelier moments: consult, writing, proofing, meeting"}
+              ? "רגעים מעבודת הסופר: ייעוץ, כתיבה, הגהה, ספרי תורה, תפילין, מזוזות, מגילות ופיטום הקטורת"
+              : "Moments from the sofer’s work: consult, writing, proofing, Sifrei Torah, tefillin, mezuzot, megillot and Pitum HaKetoret"}
           </p>
         </div>
         <div className="mc-hero-peek-marquee relative z-10">

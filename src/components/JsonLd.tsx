@@ -46,8 +46,8 @@ export function JsonLd({ locale, faqs }: Props) {
         "Wednesday",
         "Thursday",
       ],
-      opens: "13:30",
-      closes: "20:30",
+      opens: "14:00",
+      closes: "20:00",
     },
   };
 

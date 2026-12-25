@@ -14,17 +14,6 @@ type Props = { copy: Copy };
 export function LeadSection({ copy }: Props) {
   const isHe = copy.locale === "he";
   const telHref = `tel:+${SITE.phoneE164}`;
-  const steps = isHe
-    ? [
-        { n: "01", t: "שיחת ייעוץ", d: "מבהירים מה נדרש, מי כותב, ומה נבדק." },
-        { n: "02", t: "פגישה בסדנה", d: "אם מתאים, נפגשים באלעד, פנים אל פנים." },
-        { n: "03", t: "כתיבה והגהה", d: "כתיבה על הקלף והגהה, עד שהס״ת אצלכם, בזמן שנקבע." },
-      ]
-    : [
-        { n: "01", t: "Consult call", d: "We clarify what is needed, who writes, and what is checked." },
-        { n: "02", t: "Atelier meeting", d: "If it fits, we meet in Elad, face to face." },
-        { n: "03", t: "Writing & proofing", d: "Writing on the klaf and proofing, until it is with you, on the agreed date." },
-      ];
 
   return (
     <section id="lead" className="border-t border-stone/70 bg-parchment py-16 md:py-24">
@@ -71,22 +60,6 @@ export function LeadSection({ copy }: Props) {
               </div>
             </Reveal>
 
-            <Reveal delay={0.14} y={16}>
-              <ul className="mt-8 space-y-5 border-t border-ink/10 pt-7">
-                {steps.map((s) => (
-                  <li key={s.n} className="grid grid-cols-[2.5rem_1fr] gap-3">
-                    <span className="font-display text-sm font-semibold tracking-[0.12em] text-gold">
-                      {s.n}
-                    </span>
-                    <span>
-                      <span className="block font-display text-base font-bold text-ink">{s.t}</span>
-                      <span className="mt-0.5 block text-sm leading-relaxed text-ink/60">{s.d}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-
             <Reveal delay={0.18} y={12}>
               <div className="mt-8 space-y-2 border-t border-ink/10 pt-6 text-sm text-ink/75">
                 <p>
@@ -96,6 +69,16 @@ export function LeadSection({ copy }: Props) {
                 </p>
                 <p>{isHe ? SITE.addressHe : SITE.addressEn}</p>
                 <p className="text-bronze">{isHe ? SITE.hoursHe : SITE.hoursEn}</p>
+              </div>
+              <div className="mt-5 overflow-hidden rounded-2xl border border-gold/30 bg-parchment shadow-[0_18px_40px_-18px_rgb(26_24_22/0.45)] md:hidden">
+                <iframe
+                  title={isHe ? "מפה: רבי יוסי בן קיסמא 43, אלעד" : "Map: 43 Rabbi Yossi Ben Kisma, Elad"}
+                  src={`https://maps.google.com/maps?q=${encodeURIComponent("רבי יוסי בן קיסמא 43 אלעד")}&hl=${copy.locale}&z=16&output=embed`}
+                  className="block h-64 w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
             </Reveal>
           </div>

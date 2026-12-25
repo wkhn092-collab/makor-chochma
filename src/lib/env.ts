@@ -68,7 +68,7 @@ export function hasTurnstile(env: ServerEnv = getServerEnv()): boolean {
  */
 export function assertLeadPipelineReady():
   | { ok: true }
-  | { ok: false; reason: "delivery" | "turnstile" | "site_url" } {
+  | { ok: false; reason: "delivery" | "site_url" } {
   const env = getServerEnv();
   if (!isProduction() || env.LEAD_ALLOW_DEGRADED) {
     return { ok: true };
@@ -80,10 +80,6 @@ export function assertLeadPipelineReady():
   if (!hasLeadDeliveryChannel(env)) {
     console.error("[env] production missing RESEND_API_KEY and Sanity write");
     return { ok: false, reason: "delivery" };
-  }
-  if (!hasTurnstile(env)) {
-    console.error("[env] production missing TURNSTILE_*");
-    return { ok: false, reason: "turnstile" };
   }
   return { ok: true };
 }

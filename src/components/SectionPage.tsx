@@ -36,7 +36,7 @@ export function SectionPage({
       {section === "contact" && (
         <>
           <LeadSection copy={copy} />
-          <div className="mx-auto max-w-6xl px-4 pb-16 md:px-6">
+          <div className="mx-auto hidden max-w-6xl px-4 pb-16 md:block md:px-6">
             <iframe
               title={copy.form.maps}
               className="h-72 w-full rounded-[var(--radius-md)] border border-stone shadow-contact"

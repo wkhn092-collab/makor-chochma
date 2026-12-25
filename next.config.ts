@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
    */
   cacheComponents: false,
   experimental: {
+    agentUpgrade: "security",
     serverActions: {
       bodySizeLimit: "64kb",
       allowedOrigins: [siteHost, "localhost:3000", "127.0.0.1:3000"],

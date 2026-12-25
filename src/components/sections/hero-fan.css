@@ -75,8 +75,8 @@
 }
 
 /*
-  Seamless left drift (desktop): LTR track + two identical groups.
-  -50% == one group → what exits left re-enters from the right. No white gap.
+  Seamless left drift (desktop): LTR track + three identical groups.
+  -33.33% == one group → what exits left re-enters from the right. No white gap.
   Always declare track flex (viewport is display:none on mobile anyway).
 */
 .mc-hero-fan-viewport {
@@ -141,7 +141,8 @@
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    /* One group of three — 8 cards are narrower than the 9-slot viewport */
+    transform: translate3d(calc(-100% / 3), 0, 0);
   }
 }
 

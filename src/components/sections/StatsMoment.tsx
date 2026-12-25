@@ -26,14 +26,13 @@ export function StatsMoment({ copy }: Props) {
     ? [
         {
           title: "הכתיבה",
-          value: "ביד",
-          note: "רק דיו וקלף. בלי מכונה.",
+          value: "ייחודית",
+          note: "בדיו וקלף מובחרים",
         },
         {
-          title: "ההסמכות",
-          value: "2",
-          note: "משמרת סת״ם ויד רפאל",
-          countTo: 2,
+          title: "ההמלצות",
+          value: "בשפע",
+          note: "המלצות חמות בשפע",
         },
         {
           title: "הליווי",
@@ -44,14 +43,13 @@ export function StatsMoment({ copy }: Props) {
     : [
         {
           title: "Writing",
-          value: "By hand",
-          note: "Ink and parchment only. Never machine.",
+          value: "Distinctive",
+          note: "In choice ink and parchment",
         },
         {
-          title: "Certifications",
-          value: "2",
-          note: "Mishmeret Stam & Yad Rafael",
-          countTo: 2,
+          title: "Recommendations",
+          value: "Plenty",
+          note: "Warm recommendations in abundance",
         },
         {
           title: "Guidance",

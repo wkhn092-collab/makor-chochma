@@ -68,7 +68,7 @@ export const SITE_IMAGES = {
   },
   footerCta: {
     src: "/images/sofer/sofer-11.jpg",
-    altHe: "הסופר בסדנה, כתיבה על קלף באור העבודה",
+    altHe: "הסופר בעבודה, כתיבה על קלף באור העבודה",
     altEn: "The sofer in the atelier, writing on parchment under work lights",
     real: true,
   },
@@ -114,9 +114,9 @@ export const SITE_IMAGES = {
     },
     {
       id: "meeting",
-      /** פגישה באלעד — הסדנה בבירור */
+      /** הסופר בעבודה, באור העבודה */
       src: "/images/sofer/sofer-11.jpg",
-      altHe: "פגישה באלעד, הסופר בסדנה באור העבודה",
+      altHe: "הסופר בעבודה על הקלף, באור העבודה",
       altEn: "Meeting in Elad, the sofer in the atelier under work lights",
       real: true,
       focus: "42% 28%",

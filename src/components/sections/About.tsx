@@ -17,7 +17,8 @@ export function About({ copy }: Props) {
   const photo = SITE_IMAGES.about;
   const photoAlt =
     copy.locale === "he" ? (photo.altHe ?? copy.about.h2) : (photo.altEn ?? copy.about.h2);
-  const certLabel = copy.locale === "he" ? "הסמכות" : "certifications";
+  const recValue = copy.locale === "he" ? "המלצות" : "Warm";
+  const recLabel = copy.locale === "he" ? "חמות בשפע" : "recommendations in abundance";
   const placeLabel = copy.locale === "he" ? "אלעד" : "Elad";
   const meetLabel =
     copy.locale === "he" ? "פגישות פנים אל פנים" : "in-person meetings";
@@ -52,11 +53,11 @@ export function About({ copy }: Props) {
                 className="px-1.5 text-center sm:px-2 [&_span.font-display]:!text-[1.65rem] sm:[&_span.font-display]:!text-[1.9rem] md:[&_span.font-display]:!text-[2.15rem] lg:[&_span.font-display]:!text-[2.45rem] [&_p]:mx-auto [&_p]:max-w-none [&_p]:text-[0.65rem] sm:[&_p]:text-caption"
               />
               <div className="px-1.5 text-center sm:px-2">
-                <p className="font-display text-[1.65rem] font-bold leading-none tracking-[-0.03em] text-gold sm:text-[1.9rem] md:text-[2.15rem] lg:text-[2.45rem]">
-                  2
+                <p className="font-display text-[1.2rem] font-bold leading-none tracking-[-0.02em] text-gold sm:text-[1.4rem] md:text-[1.55rem] lg:text-[1.75rem]">
+                  {recValue}
                 </p>
                 <p className="mt-1 text-[0.65rem] leading-snug text-ink/55 sm:mt-1.5 sm:text-caption">
-                  {certLabel}
+                  {recLabel}
                 </p>
               </div>
               <div className="px-1.5 text-center sm:px-2">

@@ -6,6 +6,25 @@ import { Reveal } from "@/motion/Reveal";
 
 type Props = { copy: Copy };
 
+type PortfolioVisual = {
+  src: string;
+  altHe: string;
+  altEn: string;
+  real: boolean;
+  /** White-bg product still — shown whole on white */
+  product: boolean;
+};
+
+const byId = (id: string) => SITE_IMAGES.portfolio.find((p) => p.id === id);
+
+const PORTFOLIO_VISUAL: Record<string, PortfolioVisual | undefined> = {
+  "sifrei-torah": byId("sifrei-torah") && { ...byId("sifrei-torah")!, product: false },
+  tefillin: byId("tefillin") && { ...byId("tefillin")!, product: true },
+  mezuzot: byId("mezuzot") && { ...byId("mezuzot")!, product: true },
+  megillot: byId("megillot") && { ...byId("megillot")!, product: true },
+  pitum: { ...SITE_IMAGES.ketoret, product: true },
+};
+
 /**
  * Lawyer-inspired portfolio doors — ivory stage, compact dark cards with photo tops.
  * No full-bleed void slab / 100svh horizontal gallery.
@@ -26,24 +45,20 @@ export function Portfolio({ copy }: Props) {
           </Reveal>
         </div>
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-5">
           {copy.portfolio.items.map((item, i) => {
-            const visual = SITE_IMAGES.portfolio[i];
+            const visual = PORTFOLIO_VISUAL[item.id];
             const alt =
               copy.locale === "he"
                 ? (visual?.altHe ?? item.title)
                 : (visual?.altEn ?? item.title);
 
             return (
-              <Reveal key={item.title} delay={0.05 * i} y={20} as="li">
+              <Reveal key={item.id} delay={0.05 * i} y={20} as="li">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] bg-surface ring-1 ring-ink/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-gold/40">
                   <div
                     className={`relative aspect-[4/3] overflow-hidden${
-                      visual?.id === "tefillin" ||
-                      visual?.id === "mezuzot" ||
-                      visual?.id === "megillot"
-                        ? " bg-white"
-                        : ""
+                      visual?.product ? " bg-white" : ""
                     }`}
                   >
                     {visual ? (
@@ -51,13 +66,9 @@ export function Portfolio({ copy }: Props) {
                         src={visual.src}
                         alt={alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                         className={`${
-                          visual.id === "tefillin" ||
-                          visual.id === "mezuzot" ||
-                          visual.id === "megillot"
-                            ? "object-contain"
-                            : "object-cover"
+                          visual.product ? "object-contain" : "object-cover"
                         } transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]`}
                       />
                     ) : null}

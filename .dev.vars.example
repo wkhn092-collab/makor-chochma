@@ -1,0 +1,21 @@
+# Local secrets for `npm run cf:preview` (wrangler). Copy to .dev.vars and fill in.
+# In production set these in Cloudflare dashboard → Worker → Settings → Variables and Secrets.
+# NEXT_PUBLIC_* must ALSO be set as build variables (they are inlined at build time).
+NEXTJS_ENV=production
+RESEND_API_KEY=
+LEAD_FROM_EMAIL=
+LEAD_TO_EMAIL=
+LEAD_CC_EMAIL=
+TURNSTILE_SECRET_KEY=
+SANITY_API_WRITE_TOKEN=
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=
+LEAD_ALLOW_DEGRADED=
+NEXT_PUBLIC_SITE_URL=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+NEXT_PUBLIC_SANITY_PROJECT_ID=
+NEXT_PUBLIC_SANITY_DATASET=
+NEXT_PUBLIC_GA_ID=
+NEXT_PUBLIC_CLARITY_ID=
+NEXT_PUBLIC_CDN_BASE=
