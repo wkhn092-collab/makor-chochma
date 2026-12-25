@@ -3,6 +3,8 @@ import type { Copy } from "@/content/copy";
 import { SITE_IMAGES } from "@/content/images";
 import { InkReveal } from "@/components/motion/InkReveal";
 import { Reveal } from "@/motion/Reveal";
+import { TorahGallery } from "@/components/sections/TorahGallery";
+import { TorahVideos } from "@/components/sections/TorahVideos";
 
 type Props = { copy: Copy };
 
@@ -13,6 +15,9 @@ type PortfolioVisual = {
   real: boolean;
   /** White-bg product still — shown whole on white */
   product: boolean;
+  /** Second photo — card shows two portraits side by side */
+  pairSrc?: string;
+  pairFocus?: string;
 };
 
 const byId = (id: string) => SITE_IMAGES.portfolio.find((p) => p.id === id);
@@ -61,7 +66,22 @@ export function Portfolio({ copy }: Props) {
                       visual?.product ? " bg-white" : ""
                     }`}
                   >
-                    {visual ? (
+                    {visual?.pairSrc ? (
+                      <div className="absolute inset-0 grid grid-cols-[55fr_45fr] gap-px bg-parchment transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                        {[visual.src, visual.pairSrc].map((src, k) => (
+                          <div key={src} className="relative overflow-hidden">
+                            <Image
+                              src={src}
+                              alt={k === 0 ? alt : ""}
+                              fill
+                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 10vw"
+                              className="object-cover"
+                              style={k === 1 && visual.pairFocus ? { objectPosition: visual.pairFocus } : undefined}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    ) : visual ? (
                       <Image
                         src={visual.src}
                         alt={alt}
@@ -103,6 +123,9 @@ export function Portfolio({ copy }: Props) {
             );
           })}
         </ul>
+
+        <TorahGallery locale={copy.locale} />
+        <TorahVideos locale={copy.locale} />
       </div>
     </section>
   );

@@ -409,19 +409,19 @@ export function getCopy(locale: Locale) {
     },
 
     returns: {
-      title: isHe ? "מדיניות ההחזרות" : "Returns policy",
+      title: isHe ? "מדיניות ההחזרות וביטול עסקה" : "Returns and cancellation policy",
       body: isHe
         ? [
-            "האתר אינו חנות מקוונת, ואין ביטול עסקה דרך האתר. העסקה נסגרת בשיחה ובפגישה פנים אל פנים.",
-            "פריטי סת״ם (קלף, תפילין, מזוזות, מגילות ועוד) הם מוצרים אישיים או דתיים. תנאי ביטול, החלפה או תיקון נקבעים מול הסופר לפי מה שסוכם בהזמנה ולפי הדין החל בישראל.",
-            "אם התגלתה תקלה בכתיבה או בהתאמה למה שסוכם, פנו אלינו מיד לטיפול ולתיקון.",
-            `יצירת קשר: ${SITE.contactName} · ${SITE.phoneDisplay} · ${SITE.email}.`,
+            "האתר הינו אתר תדמית ואינו חנות מקוונת, ולכן אין אפשרות לרכישה או לביטול עסקה דרך האתר. כל הזמנה מתואמת ונסגרת אישית בשיחה מראש מול המכון והרב יגאל עמרני (ובמידת הצורך בפגישה באלעד).",
+            "פריטי סת״ם — ספרי תורה, תפילין, מזוזות, מגילות ופיטום הקטורת — הינם תשמישי קדושה הנכתבים ומותאמים אישית לפי הזמנת הלקוח ורמת ההידור שסוכמה. תנאי ביטול, החלפה או תיקון נקבעים מראש בהזמנה בהתאם למה שסוכם ובהתאם לדין החל בישראל.",
+            "בכל מקרה של אי-התאמה למה שסוכם או צורך בבדיקה, תיקון או מענה — פנו אלינו מיד ונטפל בכך במלוא האחריות והמסירות.",
+            `יצירת קשר: ${SITE.contactName} · ${SITE.phoneDisplay} · ${SITE.email} · א׳–ה׳ 14:00–20:00 (בתיאום מראש).`,
           ]
         : [
-            "This site is not an online store, and cancellations are not processed through the website. Deals are closed on a call and in an in-person meeting.",
-            "Stam items (klaf, tefillin, mezuzot, megillot, etc.) are personal or religious goods. Cancel, exchange, or repair terms are set with the sofer as agreed in the order and under applicable Israeli law.",
-            "If a writing or fit issue appears versus what was agreed, contact us promptly for repair or resolution.",
-            `Contact: ${SITE.contactNameEn} · ${SITE.phoneDisplay} · ${SITE.email}.`,
+            "This is an informational website, not an online store, so purchases and cancellations cannot be made through it. Every order is arranged and finalized personally in an advance call with the institute and Rabbi Yigal Amarani (and, if needed, in a meeting in Elad).",
+            "Stam items — Sifrei Torah, tefillin, mezuzot, megillot, and Pitum HaKetoret — are sacred objects written and tailored to each customer’s order and the agreed level of hidur. Cancellation, exchange, or repair terms are set in advance in the order, as agreed and in accordance with applicable Israeli law.",
+            "In any case of a mismatch with what was agreed, or a need for inspection, repair, or a response — contact us right away and we will handle it with full responsibility and dedication.",
+            `Contact: ${SITE.contactNameEn} · ${SITE.phoneDisplay} · ${SITE.email} · Sun–Thu 14:00–20:00 (by appointment).`,
           ],
     },
   };

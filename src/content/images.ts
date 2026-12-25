@@ -40,9 +40,12 @@ export const SITE_IMAGES = {
     },
     {
       id: "sifrei-torah",
-      src: "/images/torah/torah-silver-tik-1.jpg",
-      altHe: "ספר תורה ספרדי בתיק כסף, מעבודות הרב יגאל עמרני",
-      altEn: "Sephardic Sefer Torah in a silver tik, written by Rabbi Yigal Amarani",
+      /** Client photos (25.12.2026) — two whole tikim side by side fill the 4:3 card */
+      src: "/images/torah/tik-rachel-imenu.jpg",
+      pairSrc: "/images/torah/tik-rose-gold.jpg",
+      pairFocus: "50% 22%",
+      altHe: "ספר תורה בתיק כסף וזהב עם תבליט קבר רחל והכיתוב רחל אמנו, מעבודות הרב יגאל עמרני",
+      altEn: "A Sefer Torah in a silver-and-gold tik inscribed “Rachel Imenu”, by Rabbi Yigal Amarani",
       real: true,
     },
   ],

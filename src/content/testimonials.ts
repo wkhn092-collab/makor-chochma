@@ -74,6 +74,21 @@ export const FEATURED_TESTIMONIALS: TestimonialVideo[] = [
  */
 export const MORE_TESTIMONIALS: TestimonialVideo[] = [
   {
+    id: "karo",
+    // Elderly couple beside the open Sefer Torah
+    src: "https://res.cloudinary.com/ab7zmaca/video/upload/v1798189994/WhatsApp_Video_2026-12-25_at_07.33.27.mp4",
+    youtubeId: "PENDING_KARO",
+    duration: "2:11",
+    nameHe: "אהרן ושושנה קארו",
+    nameEn: "Aharon and Shoshana Karo",
+    quoteHe:
+      "ספר התורה שכתב לנו הרב יגאל עמרני מעולה ויפה מאוד. כתבנו בו את שמות ההורים, ואנחנו מרוצים מאוד.",
+    quoteEn:
+      "The Sefer Torah Rabbi Yigal Amarani wrote for us is excellent and very beautiful. Our parents’ names are written in it, and we are very satisfied.",
+    topic: "sefer-torah",
+    orientation: "portrait",
+  },
+  {
     id: "tziona-iraqi",
     src: "https://res.cloudinary.com/ab7zmaca/video/upload/v1793021789/WhatsApp_Video_2026-10-25_at_20.49.29.mp4",
     youtubeId: "PENDING_TZIONA_IRAQI",
