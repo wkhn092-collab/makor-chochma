@@ -36,8 +36,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /**
+   * Static pre-rendered WebP (scripts/build-images.mjs) — no runtime optimizer,
+   * so first visits hit the CDN directly. Sizes must match WIDTHS in that script.
+   */
   images: {
-    formats: ["image/avif", "image/webp"],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 828, 1080, 1440, 1920, 2560, 3840],
+    imageSizes: [64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
@@ -61,6 +68,15 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/_img/:path*",
         headers: [
           {
             key: "Cache-Control",

@@ -81,7 +81,7 @@ function FanCard({
           alt=""
           fill
           quality={78}
-          loading="lazy"
+          loading="eager"
           sizes="(max-width: 639px) 16vw, (max-width: 767px) 28vw, 14vw"
           className={card.fit === "contain" ? "object-contain" : "object-cover"}
           style={{ objectPosition: card.position ?? "50% 50%" }}

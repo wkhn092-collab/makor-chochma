@@ -1,5 +1,6 @@
-﻿import Image from "next/image";
+﻿import { getImageProps } from "next/image";
 import type { CSSProperties } from "react";
+import { preload } from "react-dom";
 import type { Copy } from "@/content/copy";
 import { SITE_IMAGES } from "@/content/images";
 import { SITE } from "@/content/site";
@@ -8,6 +9,10 @@ import { HeroFan } from "@/components/sections/HeroFan";
 import "./hero-fan.css";
 
 type Props = { copy: Copy };
+
+/** Must match Tailwind `md` (48rem). */
+const HERO_DESKTOP_MEDIA = "(min-width: 768px)";
+const HERO_MOBILE_MEDIA = "(max-width: 767.98px)";
 
 function FactsStrip({ facts }: { facts: string[] }) {
   return (
@@ -33,6 +38,32 @@ function FactsStrip({ facts }: { facts: string[] }) {
  * Full-bleed LCP photo + centered copy + responsive fan (3 mobile / 9 desktop).
  */
 export function Hero({ copy }: Props) {
+  const heroImage = { alt: "", fill: true, sizes: "100vw", quality: 100 } as const;
+  const { props: heroMobile } = getImageProps({
+    ...heroImage,
+    src: SITE_IMAGES.hero.src,
+    loading: "eager",
+    fetchPriority: "high",
+  });
+  const { props: heroDesktop } = getImageProps({
+    ...heroImage,
+    src: SITE_IMAGES.heroDesktop.src,
+  });
+  preload(heroMobile.src, {
+    as: "image",
+    imageSrcSet: heroMobile.srcSet,
+    imageSizes: "100vw",
+    media: HERO_MOBILE_MEDIA,
+    fetchPriority: "high",
+  });
+  preload(heroDesktop.src, {
+    as: "image",
+    imageSrcSet: heroDesktop.srcSet,
+    imageSizes: "100vw",
+    media: HERO_DESKTOP_MEDIA,
+    fetchPriority: "high",
+  });
+
   const heroAlt =
     copy.locale === "he" ? SITE_IMAGES.hero.altHe : SITE_IMAGES.hero.altEn;
   const isHe = copy.locale === "he";
@@ -77,30 +108,19 @@ export function Hero({ copy }: Props) {
         aria-hidden="true"
         style={{ backgroundColor: "#1a1816" }}
       >
-        {/* Mobile — locked crop */}
-        <Image
-          src={SITE_IMAGES.hero.src}
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          quality={100}
-          sizes="100vw"
-          className="object-cover contrast-[1.08] saturate-[1.08] md:hidden"
-          style={{ objectPosition: "50% 30%" }}
-        />
-        {/* Desktop — landscape fill, no washed empty side */}
-        <Image
-          src={SITE_IMAGES.heroDesktop.src}
-          alt=""
-          fill
-          priority
-          fetchPriority="high"
-          quality={100}
-          sizes="100vw"
-          className="hidden object-cover contrast-[1.06] saturate-[1.05] md:block"
-          style={{ objectPosition: "50% 38%" }}
-        />
+        {/* One <picture>: mobile locked crop / desktop landscape — each device fetches only its own file */}
+        <picture>
+          <source
+            media={HERO_DESKTOP_MEDIA}
+            srcSet={heroDesktop.srcSet}
+            sizes="100vw"
+          />
+          <img
+            {...heroMobile}
+            alt=""
+            className="object-cover contrast-[1.08] saturate-[1.08] [object-position:50%_30%] md:contrast-[1.06] md:saturate-[1.05] md:[object-position:50%_38%]"
+          />
+        </picture>
         {/* Soft top veil for headline + bottom wash under the fan */}
         <div
           className="absolute inset-x-0 top-0 h-[34%] md:h-[28%]"
