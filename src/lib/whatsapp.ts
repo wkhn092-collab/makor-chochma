@@ -18,7 +18,7 @@ export function waPrefill(
     if (interestLabel) {
       return `שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה. מתעניין ב־${interestLabel} ואשמח לשיחה.`;
     }
-    return "שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה ואשמח לשיחה על סת״ם.";
+    return "שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה ואשמח לפרטים.";
   }
   if (interestLabel && secondaryLabel) {
     return `Hello Rabbi Yigal, I found Makor Chochma online. I’m interested in ${interestLabel}, and would also like to ask about ${secondaryLabel}. I’d like a call.`;
@@ -26,5 +26,5 @@ export function waPrefill(
   if (interestLabel) {
     return `Hello Rabbi Yigal, I found Makor Chochma online. I’m interested in ${interestLabel} and would like a call.`;
   }
-  return "Hello Rabbi Yigal, I found Makor Chochma online and would like to talk about stam.";
+  return "Hello Rabbi Yigal, I found Makor Chochma online and would like more details.";
 }

@@ -1,7 +1,8 @@
 ﻿"use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cdnUrl, cloudinaryPoster } from "@/lib/cdn";
+import { cdnUrl, cloudinaryPoster, cloudinaryStream } from "@/lib/cdn";
+import { installExclusivePlayback } from "@/lib/exclusive-media";
 import clsx from "clsx";
 
 type Orientation = "portrait" | "landscape";
@@ -67,10 +68,29 @@ export function CdnVideo({
   const [started, setStarted] = useState(false);
   const [nearViewport, setNearViewport] = useState(false);
   const videoSrc = cdnUrl(src);
+  const streamSrc = cloudinaryStream(videoSrc);
   const poster = cloudinaryPoster(videoSrc);
   const orientation: Orientation = orientationProp;
   /* Show <video> on click alone — don't wait for parent `active` (was blocking play). */
   const showPlayer = started;
+
+  useEffect(() => {
+    installExclusivePlayback();
+  }, []);
+
+  /* Fully off-screen (page scroll or carousel swipe) → pause. */
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!showPlayer || !el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry && !entry.isIntersecting) videoRef.current?.pause();
+      },
+      { threshold: 0 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [showPlayer]);
 
   useEffect(() => {
     const el = rootRef.current;
@@ -102,13 +122,11 @@ export function CdnVideo({
       const v = videoRef.current;
       if (!v || cancelled) return;
       v.playsInline = true;
-      const run = () =>
-        v.play().catch(() => {
-          v.muted = true;
-          return v.play().catch(() => undefined);
-        });
-      if (v.readyState >= 2) void run();
-      else v.addEventListener("loadeddata", () => void run(), { once: true });
+      /* preload="none": play() itself starts the fetch — don't wait for loadeddata. */
+      void v.play().catch(() => {
+        v.muted = true;
+        return v.play().catch(() => undefined);
+      });
     };
     const id = requestAnimationFrame(tryPlay);
     return () => {
@@ -183,14 +201,15 @@ export function CdnVideo({
         <video
           ref={videoRef}
           className="absolute inset-0 z-10 h-full w-full object-cover object-center"
-          src={videoSrc}
+          src={streamSrc}
           title={title}
           aria-label={title}
+          data-exclusive=""
           playsInline
           controls
           controlsList="nodownload noremoteplayback"
           disablePictureInPicture
-          preload="metadata"
+          preload="none"
           poster={poster ?? undefined}
           onContextMenu={(e) => e.preventDefault()}
         />

@@ -11,6 +11,14 @@ export function cdnUrl(pathOrUrl: string): string {
   return `/videos/${clean}`;
 }
 
+/** Adaptive delivery for Cloudinary video (format, quality, codec, ≤1080w). Non-Cloudinary → as-is. */
+export function cloudinaryStream(videoUrl: string): string {
+  if (!videoUrl.includes("res.cloudinary.com") || !videoUrl.includes("/video/upload/")) {
+    return videoUrl;
+  }
+  return videoUrl.replace("/video/upload/", "/video/upload/f_auto,q_auto,vc_auto,w_1080,c_limit/");
+}
+
 /** First-frame poster from Cloudinary video URL (so_0). Non-Cloudinary → null. */
 export function cloudinaryPoster(videoUrl: string): string | null {
   if (!videoUrl.includes("res.cloudinary.com") || !videoUrl.includes("/video/upload/")) {

@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 import { CdnVideo } from "@/components/ui/CdnVideo";
+import { announceMediaPlay, onMediaPlay } from "@/lib/exclusive-media";
 
 type Orientation = "portrait" | "landscape";
 
@@ -55,6 +56,31 @@ export function YoutubeEmbed({
   onPlayRequest,
 }: Props) {
   const [showIframe, setShowIframe] = useState(false);
+  const token = useRef({});
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  /* An iframe can't be paused without the YouTube API — unmount it instead. */
+  useEffect(() => {
+    if (!showIframe) return;
+    const off = onMediaPlay((source) => {
+      if (source !== token.current) setShowIframe(false);
+    });
+    const el = frameRef.current;
+    let io: IntersectionObserver | undefined;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry && !entry.isIntersecting) setShowIframe(false);
+        },
+        { threshold: 0 },
+      );
+      io.observe(el);
+    }
+    return () => {
+      off();
+      io?.disconnect();
+    };
+  }, [showIframe]);
 
   if (isPendingYoutube(youtubeId)) {
     return (
@@ -78,6 +104,7 @@ export function YoutubeEmbed({
       <button
         type="button"
         onClick={() => {
+          announceMediaPlay(token.current);
           setShowIframe(true);
           onPlayRequest?.();
         }}
@@ -106,6 +133,7 @@ export function YoutubeEmbed({
 
   return (
     <div
+      ref={frameRef}
       className={clsx(
         "overflow-hidden rounded-[var(--radius-md)] bg-ink ring-1 ring-ink/10",
         frame,
