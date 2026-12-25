@@ -222,9 +222,6 @@ export function getCopy(locale: Locale) {
     },
     form: {
       h2: isHe ? "השאירו פרטים ונחזור אליכם בהקדם" : "Leave your details and we will get back to you soon",
-      lead: isHe
-        ? "השאירו שם וטלפון ונחזור אליכם בהקדם"
-        : "Leave your name and phone and we will get back to you soon",
       name: isHe ? "שם מלא" : "Full name",
       phone: isHe ? "טלפון נייד" : "Mobile phone",
       email: isHe ? "אימייל (אופציונלי)" : "Email (optional)",

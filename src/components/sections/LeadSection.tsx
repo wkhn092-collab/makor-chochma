@@ -29,11 +29,6 @@ export function LeadSection({ copy }: Props) {
             >
               {copy.form.h2}
             </InkReveal>
-            <Reveal delay={0.06} y={16}>
-              <p className="mt-4 max-w-md text-base leading-relaxed text-ink/70">
-                {copy.form.lead}
-              </p>
-            </Reveal>
 
             <Reveal delay={0.1} y={20} className="mt-8 flex-1">
               <div className="relative isolate min-h-[14rem] overflow-hidden rounded-[var(--radius-md)] ring-1 ring-ink/10 sm:min-h-[16rem]">
