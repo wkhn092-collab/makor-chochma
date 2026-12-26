@@ -26,17 +26,22 @@ export const SITE_IMAGES = {
     },
     {
       id: "mezuzot",
-      src: "/images/product-mezuzah-klaf-v1.png",
-      altHe: "קלף מזוזה בכתיבת יד, צילום מוצר להמחשה",
-      altEn: "Handwritten mezuzah klaf, product photo",
-      real: false,
+      /** Client photo (26.12.2026) — real handwritten mezuzah klaf */
+      src: "/images/mezuzah-klaf.jpg",
+      altHe: "קלף מזוזה בכתיבת יד, מעבודות הרב יגאל עמרני",
+      altEn: "A handwritten mezuzah klaf by Rabbi Yigal Amarani",
+      real: true,
     },
     {
       id: "megillot",
-      src: "/images/product-megillah-v1.png",
-      altHe: "מגילה בכתיבת יד על קלף, צילום מוצר להמחשה",
-      altEn: "Handwritten megillah on parchment, product photo",
-      real: false,
+      /** Client photos (26.12.2026) — case and open klaf, shown whole side by side */
+      src: "/images/megillah-case.jpg",
+      pairSrc: "/images/megillah-klaf.jpg",
+      altHe: "תיק עץ למגילת אסתר, מעבודות הרב יגאל עמרני",
+      altEn: "A wooden case for Megillat Esther, by Rabbi Yigal Amarani",
+      pairAltHe: "קלף פתוח של מגילת אסתר בכתיבת יד, מעבודות הרב יגאל עמרני",
+      pairAltEn: "An open handwritten Megillat Esther klaf by Rabbi Yigal Amarani",
+      real: true,
     },
     {
       id: "sifrei-torah",
@@ -49,12 +54,12 @@ export const SITE_IMAGES = {
       real: true,
     },
   ],
-  /** Pitum — temporary parchment still until institute photo arrives */
+  /** Client photo (26.12.2026) — real handwritten Pitum HaKetoret klaf */
   ketoret: {
-    src: "/images/product-pitum-v1.jpg",
-    altHe: "פיטום הקטורת על קלף, צילום להמחשה",
-    altEn: "Pitum HaKetoret on parchment, illustrative photo",
-    real: false,
+    src: "/images/pitum-haketoret.jpg",
+    altHe: "קלף פיטום הקטורת בכתיבת יד, מעבודות הרב יגאל עמרני",
+    altEn: "A handwritten Pitum HaKetoret klaf by Rabbi Yigal Amarani",
+    real: true,
   },
   /** About / lead — clear face portrait (not the gift-table crop) */
   about: {

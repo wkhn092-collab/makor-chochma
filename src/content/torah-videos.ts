@@ -13,6 +13,13 @@ const CL = "https://res.cloudinary.com/ab7zmaca/video/upload";
 
 export const TORAH_VIDEOS: TorahVideo[] = [
   {
+    id: "hachnasa",
+    src: `${CL}/v1798312752/WhatsApp_Video_2026-12-26_at_20.14.16.mp4`,
+    duration: "1:12",
+    titleHe: "מהכנסת ספר התורה",
+    titleEn: "From the hachnasat Sefer Torah",
+  },
+  {
     id: "tik-table",
     src: `${CL}/v1798188448/WhatsApp_Video_2026-12-25_at_10.14.18_1.mp4`,
     duration: "0:30",

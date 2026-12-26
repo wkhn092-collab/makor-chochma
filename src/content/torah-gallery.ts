@@ -10,6 +10,8 @@ export type TorahPhoto = {
   captionHe: string;
   captionEn: string;
   focus?: string;
+  /** contain = show the whole photo (collage); default cover */
+  fit?: "cover" | "contain";
 };
 
 export const TORAH_GALLERY: TorahPhoto[] = [
@@ -55,5 +57,14 @@ export const TORAH_GALLERY: TorahPhoto[] = [
     captionHe: "לקראת מסירת הספר",
     captionEn: "Ready for delivery",
     focus: "50% 38%",
+  },
+  {
+    id: "hachnasat-netanya",
+    src: "/images/torah/hachnasat-netanya.jpg",
+    altHe: "הכנסת ספר תורה של הרב רפאל רובין בנתניה, מעבודות הרב יגאל עמרני",
+    altEn: "Hachnasat Sefer Torah of Rabbi Rafael Rubin in Netanya, by Rabbi Yigal Amarani",
+    captionHe: "הכנסת ספר תורה · נתניה",
+    captionEn: "Hachnasat Sefer Torah · Netanya",
+    fit: "contain",
   },
 ];

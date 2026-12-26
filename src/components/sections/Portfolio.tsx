@@ -18,6 +18,8 @@ type PortfolioVisual = {
   /** Second photo — card shows two portraits side by side */
   pairSrc?: string;
   pairFocus?: string;
+  pairAltHe?: string;
+  pairAltEn?: string;
 };
 
 const byId = (id: string) => SITE_IMAGES.portfolio.find((p) => p.id === id);
@@ -67,15 +69,27 @@ export function Portfolio({ copy }: Props) {
                     }`}
                   >
                     {visual?.pairSrc ? (
-                      <div className="absolute inset-0 grid grid-cols-[55fr_45fr] gap-px bg-parchment transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]">
+                      <div
+                        className={`absolute inset-0 grid gap-px transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                          visual.product
+                            ? "grid-cols-2 bg-white"
+                            : "grid-cols-[55fr_45fr] bg-parchment"
+                        }`}
+                      >
                         {[visual.src, visual.pairSrc].map((src, k) => (
                           <div key={src} className="relative overflow-hidden">
                             <Image
                               src={src}
-                              alt={k === 0 ? alt : ""}
+                              alt={
+                                k === 0
+                                  ? alt
+                                  : copy.locale === "he"
+                                    ? (visual.pairAltHe ?? "")
+                                    : (visual.pairAltEn ?? "")
+                              }
                               fill
                               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 10vw"
-                              className="object-cover"
+                              className={visual.product ? "object-contain" : "object-cover"}
                               style={k === 1 && visual.pairFocus ? { objectPosition: visual.pairFocus } : undefined}
                             />
                           </div>

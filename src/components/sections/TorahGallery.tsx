@@ -82,7 +82,7 @@ export function TorahGallery({ locale }: Props) {
                 alt={locale === "he" ? p.altHe : p.altEn}
                 fill
                 sizes="(max-width: 640px) 70vw, 240px"
-                className="object-cover"
+                className={p.fit === "contain" ? "object-contain" : "object-cover"}
                 style={{ objectPosition: p.focus ?? "50% 50%" }}
               />
             </div>
