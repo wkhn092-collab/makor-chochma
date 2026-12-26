@@ -14,9 +14,16 @@ type Props = { copy: Copy };
 const SERVICE_VISUAL: Partial<Record<InterestId, string>> = {
   tefillin: SITE_IMAGES.portfolio[0]!.src,
   mezuzot: SITE_IMAGES.portfolio[1]!.src,
-  megillot: SITE_IMAGES.portfolio[2]!.src,
+  /** Open klaf, shown whole — the tall case reads as a thin strip in this row */
+  megillot: SITE_IMAGES.portfolio[2]!.pairSrc!,
   "sefer-torah": SITE_IMAGES.portfolio[3]!.src,
   pitum: SITE_IMAGES.ketoret.src,
+};
+
+/** Wide klafs: landscape well matched to the photo so the row shows the whole sheet */
+const WIDE_VISUAL: Partial<Record<InterestId, string>> = {
+  megillot: "1600 / 661",
+  pitum: "1600 / 584",
 };
 
 /**
@@ -55,6 +62,7 @@ export function Services({ copy }: Props) {
             const blurb = copy.locale === "he" ? item.blurbHe : item.blurbEn;
             const cta = copy.locale === "he" ? item.ctaHe : item.ctaEn;
             const src = SERVICE_VISUAL[item.id];
+            const wideAspect = WIDE_VISUAL[item.id];
             const n = String(idx + 1).padStart(2, "0");
 
             return (
@@ -67,7 +75,10 @@ export function Services({ copy }: Props) {
                   }}
                   aria-pressed={selected}
                   className={clsx(
-                    "group grid w-full grid-cols-[auto_3.25rem_1fr] items-center gap-3 border-b border-ink/10 py-4 text-start transition-colors duration-300 touch-manipulation sm:grid-cols-[auto_5.5rem_1fr_auto] sm:gap-6 sm:py-6 md:gap-8",
+                    "group grid w-full items-center gap-3 border-b border-ink/10 py-4 text-start transition-colors duration-300 touch-manipulation sm:gap-6 sm:py-6 md:gap-8",
+                    wideAspect
+                      ? "grid-cols-[auto_7.25rem_1fr] sm:grid-cols-[auto_11rem_1fr_auto]"
+                      : "grid-cols-[auto_3.25rem_1fr] sm:grid-cols-[auto_5.5rem_1fr_auto]",
                     selected ? "bg-ink/[0.03]" : "hover:bg-ink/[0.02]",
                   )}
                 >
@@ -82,20 +93,22 @@ export function Services({ copy }: Props) {
 
                   <span
                     className={clsx(
-                      "relative aspect-[4/5] w-[3.25rem] overflow-hidden rounded-sm sm:w-[5.5rem]",
+                      "relative overflow-hidden rounded-sm",
+                      wideAspect ? "w-full" : "aspect-[4/5] w-[3.25rem] sm:w-[5.5rem]",
                       (item.id === "tefillin" ||
                         item.id === "mezuzot" ||
                         item.id === "megillot" ||
                         item.id === "pitum") &&
                         "bg-white",
                     )}
+                    style={wideAspect ? { aspectRatio: wideAspect } : undefined}
                   >
                     {src ? (
                       <Image
                         src={src}
                         alt=""
                         fill
-                        sizes="(max-width: 640px) 52px, 88px"
+                        sizes={wideAspect ? "(max-width: 640px) 116px, 176px" : "(max-width: 640px) 52px, 88px"}
                         className={clsx(
                           "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
                           item.id === "tefillin" ||

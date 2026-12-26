@@ -20,8 +20,6 @@ type PortfolioVisual = {
   pairFocus?: string;
   pairAltHe?: string;
   pairAltEn?: string;
-  /** Photo well ratio. Wide klaf shots use their own ratio so the strip fills the card. */
-  aspect?: string;
 };
 
 const byId = (id: string) => SITE_IMAGES.portfolio.find((p) => p.id === id);
@@ -37,9 +35,8 @@ const PORTFOLIO_VISUAL: Record<string, PortfolioVisual | undefined> = {
     altHe: "קלף פתוח של מגילת אסתר בכתיבת יד, מעבודות הרב יגאל עמרני",
     altEn: "An open handwritten Megillat Esther klaf by Rabbi Yigal Amarani",
     product: true,
-    aspect: "1600 / 661",
   },
-  pitum: { ...SITE_IMAGES.ketoret, product: true, aspect: "1600 / 584" },
+  pitum: { ...SITE_IMAGES.ketoret, product: true },
 };
 
 /**
@@ -74,10 +71,9 @@ export function Portfolio({ copy }: Props) {
               <Reveal key={item.id} delay={0.05 * i} y={20} as="li">
                 <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-md)] bg-surface ring-1 ring-ink/10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:ring-gold/40">
                   <div
-                    className={`relative overflow-hidden${
-                      visual?.aspect ? "" : " aspect-[4/3]"
-                    }${visual?.product ? " bg-white" : ""}`}
-                    style={visual?.aspect ? { aspectRatio: visual.aspect } : undefined}
+                    className={`relative aspect-[4/3] overflow-hidden${
+                      visual?.product ? " bg-white" : ""
+                    }`}
                   >
                     {visual?.pairSrc ? (
                       <div
