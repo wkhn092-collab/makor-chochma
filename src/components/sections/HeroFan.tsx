@@ -34,7 +34,7 @@ const FAN_CARDS: FanCardData[] = [
   { src: SITE_IMAGES.hero.src, titleHe: "ספרי תורה", titleEn: "Sifrei Torah", fit: "cover", position: "45% 14%" },
   { src: SITE_IMAGES.portfolio[0]!.src, titleHe: "תפילין", titleEn: "Tefillin", fit: "contain", product: true },
   { src: SITE_IMAGES.portfolio[1]!.src, titleHe: "מזוזות", titleEn: "Mezuzot", fit: "contain", product: true },
-  { src: SITE_IMAGES.portfolio[2]!.src, titleHe: "מגילות", titleEn: "Megillot", fit: "contain", product: true },
+  { src: SITE_IMAGES.portfolio[2]!.pairSrc!, titleHe: "מגילות", titleEn: "Megillot", fit: "contain", product: true },
   { src: SITE_IMAGES.ketoret.src, titleHe: "פיטום הקטורת", titleEn: "Pitum HaKetoret", fit: "contain", product: true },
 ];
 
