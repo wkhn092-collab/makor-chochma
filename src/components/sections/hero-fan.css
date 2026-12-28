@@ -175,16 +175,22 @@
   border: 1.5px solid rgb(26 24 20 / 0.95);
 }
 .mc-hero-fan-chrome {
+  position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.3rem;
   min-width: 0;
 }
 .mc-hero-fan-dots {
+  position: absolute;
+  left: 0;
+  top: 50%;
   display: flex;
   align-items: center;
   gap: 0.16rem;
   flex-shrink: 0;
+  translate: 0 -50%;
 }
 .mc-hero-fan-dots span {
   display: block;
@@ -200,11 +206,13 @@
   margin: 0;
   min-width: 0;
   flex: 1;
+  width: 100%;
   font-family: var(--font-frank), "Times New Roman", serif;
   font-size: clamp(0.58rem, 0.4rem + 0.4vw, 0.78rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
+  text-align: center;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -341,6 +349,13 @@
   }
   .mc-hero-fan-chrome {
     gap: 0.12rem;
+  }
+}
+
+/* Centered titles need the full row until the cards are wide enough for the dots. */
+@media (min-width: 640px) and (max-width: 1399px) {
+  .mc-hero-fan-dots {
+    display: none;
   }
 }
 
