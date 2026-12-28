@@ -268,6 +268,14 @@
   }
   .mc-hero-fan-title {
     font-size: 0.52rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.05;
+  }
+  /* Full labels need the title row; the three dots stay on wider screens. */
+  .mc-hero-fan-dots {
+    display: none;
   }
   .mc-hero-fan-dots span {
     width: 0.2rem;
@@ -279,6 +287,20 @@
   }
   .mc-hero-peek-marquee {
     margin-top: -0.65rem;
+  }
+}
+
+/* Narrow phones: the long label wraps, so every card keeps the same title row. */
+@media (max-width: 359px) {
+  .mc-hero-fan-title {
+    min-height: 2.1em;
+  }
+}
+
+/* English labels can wrap on a phone; keep every card the same height. */
+@media (max-width: 639px) {
+  html[dir="ltr"] .mc-hero-fan-title {
+    min-height: 2.1em;
   }
 }
 
@@ -309,6 +331,16 @@
   .mc-hero-in,
   .mc-hero-fan-track {
     animation: none;
+  }
+}
+
+/* 768–839: nine cards are narrow, so the title row keeps the full label. */
+@media (min-width: 768px) and (max-width: 839px) {
+  .mc-hero-fan-card {
+    padding-inline: 0.22rem;
+  }
+  .mc-hero-fan-chrome {
+    gap: 0.12rem;
   }
 }
 
