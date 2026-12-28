@@ -375,7 +375,7 @@ export function ScrollRoadmap({ copy }: Props) {
         {/* Story — lawyer layout: in-flow AnimatePresence (no absolute → no stuck opacity:0) */}
         <div className="mx-auto mt-[min(6vh,2.75rem)] w-full max-w-2xl shrink-0 text-center md:mt-0">
           <p className="text-caption font-medium tracking-[0.28em] text-gold uppercase">
-            {copy.locale === "he" ? "ארבעה שלבים" : "Four stages"}
+            {copy.locale === "he" ? "מהשיחה ועד המסירה" : "From call to delivery"}
           </p>
 
           <div className="relative mt-2.5 min-h-[12.5rem] md:mt-3 md:min-h-[8.5rem]">

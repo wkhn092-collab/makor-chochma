@@ -73,25 +73,25 @@ export function Hero({ copy }: Props) {
       ? [
           "ספרי תורה ספרדים",
           "ספרי תורה תימנים",
-          "ספרי תורה במבחר גדלים, ממידה 36 ס״מ עד 60 ס״מ",
-          "תפילין",
+          "בכל הגדלים, מ־36 ס״מ ועד 60 ס״מ",
+          "תפילין מהודרות",
           "מזוזות",
-          "מגילות",
+          "מגילות אסתר",
           "פיטום הקטורת",
-          "אלעד",
-          `${SITE.yearsExperience} שנות ניסיון`,
+          "מכון סת״ם באלעד",
+          `ב״ה ${SITE.yearsExperience} שנות ניסיון`,
           "משמרת סת״ם",
           "יד רפאל",
         ]
       : [
           "Sephardic Sifrei Torah",
           "Yemenite Sifrei Torah",
-          "Sifrei Torah in a range of sizes, from 36 cm to 60 cm",
-          "Tefillin",
+          "In every size, from 36 cm to 60 cm",
+          "Mehudar tefillin",
           "Mezuzot",
-          "Megillot",
+          "Esther megillot",
           "Pitum HaKetoret",
-          "Elad",
+          "Stam institute in Elad",
           `${SITE.yearsExperience} years of experience`,
           "Mishmeret Stam",
           "Yad Rafael",
@@ -209,8 +209,8 @@ export function Hero({ copy }: Props) {
           <HeroFan locale={copy.locale} />
           <p className="sr-only">
             {isHe
-              ? "רגעים מעבודת הסופר: ייעוץ, כתיבה, הגהה, ספרי תורה, תפילין, מזוזות, מגילות ופיטום הקטורת"
-              : "Moments from the sofer’s work: consult, writing, proofing, Sifrei Torah, tefillin, mezuzot, megillot and Pitum HaKetoret"}
+              ? "רגעים ממלאכת הקודש: ייעוץ, כתיבה, הגהה, ספרי תורה, תפילין, מזוזות, מגילות ופיטום הקטורת"
+              : "Moments from the sacred work: consult, writing, proofing, Sifrei Torah, tefillin, mezuzot, megillot and Pitum HaKetoret"}
           </p>
         </div>
         <div className="mc-hero-peek-marquee relative z-10">

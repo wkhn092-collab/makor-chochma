@@ -18,10 +18,10 @@ export function About({ copy }: Props) {
   const photoAlt =
     copy.locale === "he" ? (photo.altHe ?? copy.about.h2) : (photo.altEn ?? copy.about.h2);
   const recValue = copy.locale === "he" ? "המלצות" : "Warm";
-  const recLabel = copy.locale === "he" ? "חמות בשפע" : "recommendations in abundance";
+  const recLabel = copy.locale === "he" ? "חמות מלקוחות מרוצים" : "recommendations from clients";
   const placeLabel = copy.locale === "he" ? "אלעד" : "Elad";
   const meetLabel =
-    copy.locale === "he" ? "פגישות פנים אל פנים" : "in-person meetings";
+    copy.locale === "he" ? "פגישת ייעוץ אישית" : "personal consultation";
 
   return (
     <section id="about" className="mx-auto max-w-6xl px-4 py-10 md:px-6 md:py-14">

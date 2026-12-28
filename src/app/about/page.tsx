@@ -4,6 +4,7 @@ import { getCopy } from "@/content/copy";
 
 export const metadata: Metadata = {
   title: getCopy("he").navPages.about,
+  description: getCopy("he").navDescriptions.about,
 };
 
 export default function Page() {

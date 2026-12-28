@@ -28,14 +28,14 @@ const FAN = [
 ] as const;
 
 const FAN_CARDS: FanCardData[] = [
-  { src: SITE_IMAGES.craft[0]!.src, titleHe: "שיחת ייעוץ", titleEn: "Consultation", fit: "cover", position: SITE_IMAGES.craft[0]!.thumbFocus },
+  { src: SITE_IMAGES.craft[0]!.src, titleHe: "ייעוץ", titleEn: "Consultation", fit: "cover", position: SITE_IMAGES.craft[0]!.thumbFocus },
   { src: SITE_IMAGES.craft[1]!.src, titleHe: "קלף ודיו", titleEn: "Ink & parchment", fit: "cover", position: SITE_IMAGES.craft[1]!.thumbFocus },
   { src: SITE_IMAGES.craft[2]!.src, titleHe: "הגהה", titleEn: "Proofing", fit: "cover", position: SITE_IMAGES.craft[2]!.thumbFocus },
-  { src: SITE_IMAGES.hero.src, titleHe: "ספרי תורה", titleEn: "Sifrei Torah", fit: "cover", position: "45% 14%" },
+  { src: SITE_IMAGES.hero.src, titleHe: "ס״ת", titleEn: "Sifrei Torah", fit: "cover", position: "45% 14%" },
   { src: SITE_IMAGES.portfolio[0]!.src, titleHe: "תפילין", titleEn: "Tefillin", fit: "contain", product: true },
   { src: SITE_IMAGES.portfolio[1]!.src, titleHe: "מזוזות", titleEn: "Mezuzot", fit: "contain", product: true },
   { src: SITE_IMAGES.portfolio[2]!.pairSrc!, titleHe: "מגילות", titleEn: "Megillot", fit: "contain", product: true },
-  { src: SITE_IMAGES.ketoret.src, titleHe: "פיטום הקטורת", titleEn: "Pitum HaKetoret", fit: "contain", product: true },
+  { src: SITE_IMAGES.ketoret.src, titleHe: "הקטורת", titleEn: "Pitum HaKetoret", fit: "contain", product: true },
 ];
 
 function FanCard({

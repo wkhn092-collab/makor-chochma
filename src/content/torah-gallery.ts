@@ -20,7 +20,7 @@ export const TORAH_GALLERY: TorahPhoto[] = [
     src: "/images/torah/tik-rachel-imenu.jpg",
     altHe: "ספר תורה בתיק כסף וזהב עם תבליט קבר רחל והכיתוב רחל אמנו",
     altEn: "Sefer Torah in a silver-and-gold tik with a relief of Rachel’s Tomb, inscribed “Rachel Imenu”",
-    captionHe: "תיק כסף וזהב · רחל אמנו",
+    captionHe: "תיק כסף וזהב, רחל אמנו",
     captionEn: "Silver and gold tik · Rachel Imenu",
   },
   {
@@ -28,7 +28,7 @@ export const TORAH_GALLERY: TorahPhoto[] = [
     src: "/images/torah/tik-jerusalem-silver-gold.jpg",
     altHe: "ספר תורה בתיק כסף וזהב עם תבליט הכותל וירושלים",
     altEn: "Sefer Torah in a silver-and-gold tik with a relief of the Western Wall and Jerusalem",
-    captionHe: "תיק כסף וזהב · ירושלים",
+    captionHe: "תיק כסף וזהב, ירושלים",
     captionEn: "Silver and gold tik · Jerusalem",
   },
   {
@@ -63,7 +63,7 @@ export const TORAH_GALLERY: TorahPhoto[] = [
     src: "/images/torah/hachnasat-netanya.jpg",
     altHe: "הכנסת ספר תורה של הרב רפאל רובין בנתניה, מעבודות הרב יגאל עמרני",
     altEn: "Hachnasat Sefer Torah of Rabbi Rafael Rubin in Netanya, by Rabbi Yigal Amarani",
-    captionHe: "הכנסת ספר תורה · נתניה",
+    captionHe: "הכנסת ספר תורה בנתניה",
     captionEn: "Hachnasat Sefer Torah · Netanya",
     fit: "contain",
   },

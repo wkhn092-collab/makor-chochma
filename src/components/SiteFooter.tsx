@@ -45,7 +45,7 @@ export function SiteFooter({ copy }: Props) {
           <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:px-6 md:py-16 lg:grid-cols-[minmax(0,1fr)_15rem_minmax(0,26rem)]">
             <div className="text-start">
             <p className="text-caption font-semibold tracking-eyebrow text-bronze uppercase">
-              {copy.locale === "he" ? "הצעד הבא" : "Next step"}
+              {copy.locale === "he" ? "בואו לבקר" : "Come and visit"}
             </p>
             <h2 className="font-display mt-3 max-w-[16ch] text-[clamp(1.65rem,3.5vw,2.45rem)] font-bold leading-[1.15] tracking-[-0.02em] text-ink">
               {copy.footer.miniH2}
@@ -201,8 +201,8 @@ export function SiteFooter({ copy }: Props) {
             </ul>
             <p className="mt-2.5 text-micro leading-snug text-bronze md:mt-3 md:text-xs md:leading-relaxed">
               {SITE.legalName} ·{" "}
-              <span dir="ltr">
-                ח.פ/עוסק <bdi>{SITE.businessId}</bdi>
+              <span dir={copy.dir}>
+                {copy.footer.businessLabel} <bdi>{SITE.businessId}</bdi>
               </span>
             </p>
           </div>

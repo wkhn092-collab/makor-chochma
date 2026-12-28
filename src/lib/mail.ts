@@ -127,8 +127,8 @@ export async function sendLeadEmail(
   if (customerEmail) {
     const confirmSubject =
       input.locale === "en"
-        ? sanitizeHeaderValue(`We got your message · ${SITE.brandShort}`)
-        : sanitizeHeaderValue(`קיבלנו את הפנייה · ${SITE.brandShort}`);
+        ? sanitizeHeaderValue(`I received your details · ${SITE.brandShort}`)
+        : sanitizeHeaderValue(`קיבלתי את הפרטים · ${SITE.brandShort}`);
 
     const { data: confirmData, error: confirmError } = await resend.emails.send({
       from: `${fromName} <${from}>`,
@@ -305,27 +305,27 @@ function buildCustomerConfirmHtml(opts: {
     return emailShell({
       dir: "rtl",
       lang: "he",
-      preheader: "קיבלנו. נחזור לשיחה קצרה, בלי התחייבות.",
+      preheader: "קיבלתי את הפרטים. אצור קשר בהקדם, ללא התחייבות.",
       titleHtml: `תודה, ${ltrIsolate(first)}${RLM}`,
       eyebrow: SITE.brand,
       body: `
         <p dir="rtl" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};direction:rtl;text-align:right;">
-          קיבלנו את מה ששלחתם.${RLM}
+          קיבלתי את הפרטים, ואני מודה לכם על הפנייה.${RLM}
         </p>
         <p dir="rtl" style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};direction:rtl;text-align:right;">
           ציינתם: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
-          נחזור אליכם לשיחה קצרה, בלי התחייבות.
-          מענים בין ${ltrIsolate("14:00")} ל־${ltrIsolate("20:00")}, בתיאום מראש.${RLM}
+          אצור אתכם קשר בהקדם לשיחת ייעוץ, ללא התחייבות, ואתן מענה מקצועי לכל שאלה.
+          אפשר להשיג אותי בימים א׳–ה׳, בין ${ltrIsolate("14:00")} ל־${ltrIsolate("20:00")}.${RLM}
         </p>
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" dir="rtl" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;direction:rtl;">
           <tr>
             <td dir="rtl" align="right" style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};direction:rtl;text-align:right;">
-              בשיחה נבין יחד מה מתאים, כולל הידור ומחיר. אם תרצו, נקבע פגישה באלעד.${RLM}
+              בשיחה נבין יחד מה מתאים לכם, כולל רמת ההידור והמחיר. אם תרצו, נקבע פגישה באלעד, שבה אכיר אתכם ואת משפחתכם.${RLM}
             </td>
           </tr>
         </table>
         <p dir="rtl" style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};direction:rtl;text-align:right;">
-          אפשר גם עכשיו, ${escapeHtml(SITE.contactName)} ·
+          אפשר גם להתקשר כבר עכשיו, ${escapeHtml(SITE.contactName)}:
           <a href="${telUrl()}" style="color:${CTA};text-decoration:none;">${ltrIsolate(SITE.phoneDisplay)}</a>${RLM}
         </p>
         <table role="presentation" cellpadding="0" cellspacing="0" dir="rtl" style="direction:rtl;">
@@ -348,27 +348,27 @@ function buildCustomerConfirmHtml(opts: {
   return emailShell({
     dir: "ltr",
     lang: "en",
-    preheader: "Got it. We'll call for a short talk, no obligation.",
+    preheader: "I received your details and will be in touch soon, no obligation.",
     titleHtml: `Thank you, ${escapeHtml(first)}`,
     eyebrow: SITE.brandEn,
     body: `
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${INK};">
-        We got what you sent.
+        I received your details, and thank you for writing.
       </p>
       <p style="margin:0 0 14px;font-size:16px;line-height:1.65;color:${BRONZE};">
         You noted: <strong style="color:${INK};">${escapeHtml(opts.interest)}</strong>.
-        We'll call you for a short talk, no obligation.
-        We answer between 14:00 and 20:00, by appointment.
+        I will be in touch soon for a consultation call, no obligation, with a professional answer to every question.
+        You can reach me Sunday to Thursday, between 14:00 and 20:00.
       </p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0;border-collapse:collapse;background:${PARCHMENT};border-radius:12px;">
         <tr>
           <td style="padding:18px 20px;font-size:14px;line-height:1.6;color:${BRONZE};">
-            On the call we'll figure out what fits, including hidur and price. If you want, we'll set a meeting in Elad.
+            On the call we will see together what suits you, including the level of hidur and the price. If you wish, we will set a meeting in Elad, where I will get to know you and your family.
           </td>
         </tr>
       </table>
       <p style="margin:0 0 22px;font-size:14px;line-height:1.55;color:${BRONZE};">
-        Or reach us now, ${escapeHtml(SITE.contactNameEn)} ·
+        You may also call right now, ${escapeHtml(SITE.contactNameEn)}:
         <a href="${telUrl()}" style="color:${CTA};text-decoration:none;"><span dir="ltr">${SITE.phoneDisplay}</span></a>
       </p>
       <table role="presentation" cellpadding="0" cellspacing="0">

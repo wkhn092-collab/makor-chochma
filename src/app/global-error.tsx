@@ -31,9 +31,9 @@ export default function GlobalError({ error, reset }: Props) {
             textAlign: "center",
           }}
         >
-          <h1 style={{ fontSize: "1.5rem", fontWeight: 700 }}>משהו השתבש</h1>
+          <h1 style={{ fontSize: "1.5rem", fontWeight: 700 }}>העמוד לא נטען</h1>
           <p style={{ marginTop: "0.75rem", fontSize: "0.875rem", opacity: 0.75 }}>
-            נסו לרענן את העמוד. אם הבעיה נמשכת, פנו אלינו בטלפון או בוואטסאפ.
+            נסו לרענן את העמוד. אם זה קורה שוב, פנו אלינו בטלפון או בוואטסאפ ונשמח לעזור.
           </p>
           <button
             type="button"

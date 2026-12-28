@@ -40,7 +40,7 @@ export function Services({ copy }: Props) {
       <div className="mx-auto max-w-5xl px-4 md:px-6">
         <div className="max-w-2xl">
           <p className="text-caption font-semibold tracking-[0.22em] text-gold uppercase">
-            {copy.locale === "he" ? "התחומים שלנו" : "Our areas"}
+            {copy.locale === "he" ? "מכון סת״ם באלעד" : "Stam institute in Elad"}
           </p>
           <InkReveal
             as="h2"

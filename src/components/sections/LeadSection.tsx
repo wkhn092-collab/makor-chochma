@@ -21,7 +21,7 @@ export function LeadSection({ copy }: Props) {
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
           <div className="order-2 flex flex-col lg:order-1">
             <p className="text-caption font-semibold tracking-[0.22em] text-gold uppercase">
-              {isHe ? "יצירת קשר" : "Contact"}
+              {isHe ? "אנחנו כאן לשירותכם" : "We are here for you"}
             </p>
             <InkReveal
               as="h2"
@@ -49,7 +49,7 @@ export function LeadSection({ copy }: Props) {
                     {isHe ? SITE.contactName : SITE.contactNameEn}
                   </p>
                   <p className="mt-1 text-sm text-white/75">
-                    {isHe ? "סופר סת״ם · אלעד" : "Sofer Stam · Elad"}
+                    {isHe ? "סופר ומגיה סת״ם מוסמך, אלעד" : "Certified sofer and magiah, Elad"}
                   </p>
                 </div>
               </div>
@@ -81,7 +81,7 @@ export function LeadSection({ copy }: Props) {
           <Reveal delay={0.08} y={24} className="order-1 lg:order-2">
             <div className="flex flex-col rounded-[1.15rem] border border-ink/8 bg-gradient-to-b from-white to-parchment/80 p-4 pb-4 shadow-[0_20px_50px_rgb(26_24_20/0.06)] sm:p-5 sm:pb-5 md:p-6 md:pb-5">
               <p className="text-caption font-semibold tracking-[0.18em] text-bronze uppercase">
-                {isHe ? "השאירו פרטים" : "Leave your details"}
+                {isHe ? "ייעוץ אישי, ללא התחייבות" : "Personal consultation, no obligation"}
               </p>
               <div className="mt-4">
                 <LeadForm copy={copy} />

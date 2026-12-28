@@ -28,7 +28,7 @@ export const SITE_IMAGES = {
       id: "mezuzot",
       /** Client photo (26.12.2026) — real handwritten mezuzah klaf */
       src: "/images/mezuzah-klaf.jpg",
-      altHe: "קלף מזוזה בכתיבת יד, מעבודות הרב יגאל עמרני",
+      altHe: "קלף של מזוזה מהודרת, מעבודות הרב יגאל עמרני",
       altEn: "A handwritten mezuzah klaf by Rabbi Yigal Amarani",
       real: true,
     },
@@ -39,7 +39,7 @@ export const SITE_IMAGES = {
       pairSrc: "/images/megillah-klaf.jpg",
       altHe: "תיק עץ למגילת אסתר, מעבודות הרב יגאל עמרני",
       altEn: "A wooden case for Megillat Esther, by Rabbi Yigal Amarani",
-      pairAltHe: "קלף פתוח של מגילת אסתר בכתיבת יד, מעבודות הרב יגאל עמרני",
+      pairAltHe: "קלף פתוח של מגילת אסתר מהודרת, מעבודות הרב יגאל עמרני",
       pairAltEn: "An open handwritten Megillat Esther klaf by Rabbi Yigal Amarani",
       real: true,
     },
@@ -57,7 +57,7 @@ export const SITE_IMAGES = {
   /** Client photo (26.12.2026) — real handwritten Pitum HaKetoret klaf */
   ketoret: {
     src: "/images/pitum-haketoret.jpg",
-    altHe: "קלף פיטום הקטורת בכתיבת יד, מעבודות הרב יגאל עמרני",
+    altHe: "קלף מהודר של פיטום הקטורת, מעבודות הרב יגאל עמרני",
     altEn: "A handwritten Pitum HaKetoret klaf by Rabbi Yigal Amarani",
     real: true,
   },
@@ -85,7 +85,7 @@ export const SITE_IMAGES = {
       id: "consult",
       /** שיחה — פנים ברורות מול המצלמה */
       src: "/images/sofer/sofer-17.jpg",
-      altHe: "שיחת ייעוץ, הרב יגאל מוכן לדבר על מה שצריך",
+      altHe: "פגישת ייעוץ עם הרב יגאל עמרני",
       altEn: "Consultation, Rabbi Yigal ready to talk about what you need",
       real: true,
       focus: "50% 16%",

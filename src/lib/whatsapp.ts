@@ -13,18 +13,18 @@ export function waPrefill(
 ): string {
   if (locale === "he") {
     if (interestLabel && secondaryLabel) {
-      return `שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה. מתעניין ב־${interestLabel}, וגם אשמח לשאול על ${secondaryLabel}. אשמח לשיחה.`;
+      return `שלום הרב יגאל, הגעתי דרך האתר של מכון מקור חכמה, בעניין ${interestLabel}, וגם בעניין ${secondaryLabel}. אשמח שנדבר.`;
     }
     if (interestLabel) {
-      return `שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה. מתעניין ב־${interestLabel} ואשמח לשיחה.`;
+      return `שלום הרב יגאל, הגעתי דרך האתר של מכון מקור חכמה, בעניין ${interestLabel}. אשמח שנדבר.`;
     }
-    return "שלום הרב יגאל, הגעתי מהאתר של מכון מקור חכמה ואשמח לפרטים.";
+    return "שלום הרב יגאל, הגעתי דרך האתר של מכון מקור חכמה ואשמח לשיחת ייעוץ.";
   }
   if (interestLabel && secondaryLabel) {
-    return `Hello Rabbi Yigal, I found Makor Chochma online. I’m interested in ${interestLabel}, and would also like to ask about ${secondaryLabel}. I’d like a call.`;
+    return `Hello Rabbi Yigal, I found Makor Chochma online. I’m writing about: ${interestLabel}, and also ${secondaryLabel}. I would appreciate a consultation.`;
   }
   if (interestLabel) {
-    return `Hello Rabbi Yigal, I found Makor Chochma online. I’m interested in ${interestLabel} and would like a call.`;
+    return `Hello Rabbi Yigal, I found Makor Chochma online. I’m writing about: ${interestLabel}. I would appreciate a consultation.`;
   }
-  return "Hello Rabbi Yigal, I found Makor Chochma online and would like more details.";
+  return "Hello Rabbi Yigal, I found Makor Chochma online and would appreciate a consultation.";
 }

@@ -8,15 +8,15 @@ type Props = { locale: "he" | "en" };
 
 const TEXT = {
   he: {
-    title: "ספרי תורה מעבודות הסופר",
-    lead: "מבחר ספרי תורה מהודרים שנמסרו ע״י הרב יגאל עמרני.",
+    title: "ספרי תורה שכתבתי",
+    lead: "זכיתי, ב״ה, לכתוב ולמסור ספרי תורה מהודרים. לפניכם כמה מהם.",
     prev: "הקודם",
     next: "הבא",
     swipe: "החליקו לצפייה בתמונות נוספות",
   },
   en: {
-    title: "Sifrei Torah from the sofer’s work",
-    lead: "A selection of ornate Sifrei Torah delivered by Rabbi Yigal Amarani.",
+    title: "Sifrei Torah I have written",
+    lead: "Thank G-d, I merited to write and deliver mehudar Sifrei Torah. Here are some of them.",
     prev: "Previous",
     next: "Next",
     swipe: "Swipe for more photos",

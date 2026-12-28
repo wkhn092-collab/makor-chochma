@@ -47,7 +47,7 @@ export function ConsentBanner({ locale }: Props) {
     >
       <p className="text-sm leading-relaxed text-ink/80">
         {isHe
-          ? "אנחנו משתמשים בכלי מדידה (אנליטיקס) לשיפור האתר, רק אם תאשרו. פרטים ב"
+          ? "באישורכם בלבד, אנו נעזרים בכלי מדידה (אנליטיקס) כדי לשפר את האתר. פרטים ב"
           : "We use analytics to improve the site, only if you agree. See our "}
         <Link href={privacyHref} className="font-medium text-ink underline-offset-2 hover:underline">
           {isHe ? "מדיניות הפרטיות" : "Privacy Policy"}

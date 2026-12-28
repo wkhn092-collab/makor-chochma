@@ -32,7 +32,7 @@ const PORTFOLIO_VISUAL: Record<string, PortfolioVisual | undefined> = {
     ...byId("megillot")!,
     src: "/images/megillah-klaf.jpg",
     pairSrc: undefined,
-    altHe: "קלף פתוח של מגילת אסתר בכתיבת יד, מעבודות הרב יגאל עמרני",
+    altHe: "קלף פתוח של מגילת אסתר מהודרת, מעבודות הרב יגאל עמרני",
     altEn: "An open handwritten Megillat Esther klaf by Rabbi Yigal Amarani",
     product: true,
   },

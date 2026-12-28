@@ -25,8 +25,8 @@ export function JsonLd({ locale, faqs }: Props) {
     "@type": "ProfessionalService",
     name: isHe ? SITE.brand : SITE.brandEn,
     description: isHe
-      ? `סופר סת״ם מוסמך · ${SITE.yearsExperience} שנות ניסיון · אלעד`
-      : `Certified sofer stam · ${SITE.yearsExperience} years · Elad`,
+      ? `מכון סת״ם באלעד בראשות ${SITE.contactName}: כתיבת ספרי תורה, תפילין, מזוזות, מגילות ופיטום הקטורת. ${SITE.yearsExperience} שנות ניסיון.`
+      : `Stam institute in Elad led by ${SITE.contactNameEn}: Sifrei Torah, tefillin, mezuzot, megillot and Pitum HaKetoret. ${SITE.yearsExperience} years of experience.`,
     telephone: `+${SITE.phoneE164}`,
     email: SITE.email,
     address: {

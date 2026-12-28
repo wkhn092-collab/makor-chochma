@@ -9,7 +9,7 @@ type Props = { locale: "he" | "en" };
 const TEXT = {
   he: {
     title: "מלאכת הקודש מקרוב",
-    lead: "הצצה אל תהליך הכנת ספר התורה ע״י הרב יגאל עמרני.",
+    lead: "מתפירת היריעות ועד הכנסת הספר לתיק, כפי שהדברים נעשים אצלי.",
     play: "נגן סרטון",
     prev: "הקודם",
     next: "הבא",
@@ -17,7 +17,7 @@ const TEXT = {
   },
   en: {
     title: "Sacred craft, up close",
-    lead: "A glimpse into the making of a Sefer Torah by Rabbi Yigal Amarani.",
+    lead: "From sewing the sheets to placing the Sefer in its case, as it is done here.",
     play: "Play video",
     prev: "Previous",
     next: "Next",

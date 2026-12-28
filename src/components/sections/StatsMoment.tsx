@@ -27,34 +27,34 @@ export function StatsMoment({ copy }: Props) {
         {
           title: "הכתיבה",
           value: "ייחודית",
-          note: "בדיו וקלף מובחרים",
+          note: "יפה ומדויקת, בקלף ודיו מהודרים",
         },
         {
           title: "ההמלצות",
-          value: "בשפע",
-          note: "המלצות חמות בשפע",
+          value: "חמות",
+          note: "מעשרות לקוחות מרוצים",
         },
         {
           title: "הליווי",
-          value: "מלא",
-          note: "מהשיחה הראשונה עד המסירה",
+          value: "אישי",
+          note: "לכם ולמשפחתכם, עד המסירה",
         },
       ]
     : [
         {
           title: "Writing",
           value: "Distinctive",
-          note: "In choice ink and parchment",
+          note: "Beautiful and precise, in mehudar ink and klaf",
         },
         {
           title: "Recommendations",
-          value: "Plenty",
-          note: "Warm recommendations in abundance",
+          value: "Warm",
+          note: "From dozens of satisfied clients",
         },
         {
           title: "Guidance",
-          value: "Full",
-          note: "From the first call until delivery",
+          value: "Personal",
+          note: "For you and your family, until delivery",
         },
       ];
 
@@ -112,7 +112,7 @@ export function StatsMoment({ copy }: Props) {
     <section
       ref={sectionRef}
       className="relative isolate overflow-hidden py-16 sm:py-20 md:pt-28 md:pb-16"
-      aria-label={isHe ? "מה מייחד אותנו" : "What sets us apart"}
+      aria-label={isHe ? "כשר וייחודי, למהדרין מן המהדרין" : "Kosher and distinctive, mehudar of the mehudar"}
     >
       <div aria-hidden className="absolute inset-0 -z-10">
         <div data-stats-bg className="absolute inset-0 will-change-transform">
@@ -142,7 +142,7 @@ export function StatsMoment({ copy }: Props) {
                     <span className="absolute inset-0 animate-ping rounded-full bg-gold/60 motion-reduce:hidden" />
                     <span className="relative size-2 rounded-full bg-gold" />
                   </span>
-                  {isHe ? "מה מייחד אותנו" : "What sets us apart"}
+                  {isHe ? "כשר וייחודי, למהדרין מן המהדרין" : "Kosher and distinctive, mehudar of the mehudar"}
                 </span>
                 {/* Accent under title — not a side rail */}
                 <span
